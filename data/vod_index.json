@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-11-30T06:23:31+09:00",
-  "next_update_at": "2026-11-30T00:00:00+00:00",
+  "updated_at": "2026-12-01T08:27:58+09:00",
+  "next_update_at": "2026-12-01T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "rmwzU-PajG8",
+      "vod_url": "https://www.youtube.com/watch?v=rmwzU-PajG8",
+      "title": "【目指せカンスト】実は隠者が一番プレイヤースキルがいるのかもしれない【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-11-30T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/rmwzU-PajG8/maxresdefault.jpg",
+      "duration_sec": 28041,
+      "count": 3,
+      "chat_total": 2426,
+      "comments_per_hour": 311.458,
+      "detail_path": "/data/vods/rmwzU-PajG8.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "WN3NbNRnRSg",
       "vod_url": "https://www.youtube.com/watch?v=WN3NbNRnRSg",
@@ -650,19 +663,6 @@
       "chat_total": 2932,
       "comments_per_hour": 327.009,
       "detail_path": "/data/vods/ndKhBP5HXvc.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "niXihsoXHzs",
-      "vod_url": "https://www.youtube.com/watch?v=niXihsoXHzs",
-      "title": "疲れた夜こそナイトレインに癒されたいわけ【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-01T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/niXihsoXHzs/maxresdefault.jpg",
-      "duration_sec": 11136,
-      "count": 3,
-      "chat_total": 760,
-      "comments_per_hour": 245.69,
-      "detail_path": "/data/vods/niXihsoXHzs.json",
       "provider": "youtube"
     },
     {
