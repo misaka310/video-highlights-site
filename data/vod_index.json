@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-01T08:27:58+09:00",
-  "next_update_at": "2026-12-01T00:00:00+00:00",
+  "updated_at": "2026-12-02T06:49:42+09:00",
+  "next_update_at": "2026-12-02T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "VvMB20B6_Ow",
+      "vod_url": "https://www.youtube.com/watch?v=VvMB20B6_Ow",
+      "title": "【目指せ深度５】実は隠者が一番プレイヤースキルがいるのかもしれない【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-01T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/VvMB20B6_Ow/maxresdefault.jpg",
+      "duration_sec": 16072,
+      "count": 3,
+      "chat_total": 1311,
+      "comments_per_hour": 293.654,
+      "detail_path": "/data/vods/VvMB20B6_Ow.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "rmwzU-PajG8",
       "vod_url": "https://www.youtube.com/watch?v=rmwzU-PajG8",
