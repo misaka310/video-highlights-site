@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-02T06:49:42+09:00",
-  "next_update_at": "2026-12-02T00:00:00+00:00",
+  "updated_at": "2026-12-03T06:23:23+09:00",
+  "next_update_at": "2026-12-03T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "_oyqgOwXcgY",
+      "vod_url": "https://www.youtube.com/watch?v=_oyqgOwXcgY",
+      "title": "【目指せカンスト】祈祷隠者が面白すぎる【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-02T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/_oyqgOwXcgY/maxresdefault.jpg",
+      "duration_sec": 26549,
+      "count": 3,
+      "chat_total": 3041,
+      "comments_per_hour": 412.355,
+      "detail_path": "/data/vods/_oyqgOwXcgY.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "VvMB20B6_Ow",
       "vod_url": "https://www.youtube.com/watch?v=VvMB20B6_Ow",
@@ -663,19 +676,6 @@
       "chat_total": 1546,
       "comments_per_hour": 292.434,
       "detail_path": "/data/vods/Y8YpU6kQ6io.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "ndKhBP5HXvc",
-      "vod_url": "https://www.youtube.com/watch?v=ndKhBP5HXvc",
-      "title": "カンストするまでやめない配信【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-03T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/ndKhBP5HXvc/maxresdefault.jpg",
-      "duration_sec": 32278,
-      "count": 3,
-      "chat_total": 2932,
-      "comments_per_hour": 327.009,
-      "detail_path": "/data/vods/ndKhBP5HXvc.json",
       "provider": "youtube"
     },
     {
