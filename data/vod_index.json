@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-03T06:23:23+09:00",
-  "next_update_at": "2026-12-03T00:00:00+00:00",
+  "updated_at": "2026-12-04T06:19:52+09:00",
+  "next_update_at": "2026-12-04T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "kYFIWEiKNYI",
+      "vod_url": "https://www.youtube.com/watch?v=kYFIWEiKNYI",
+      "title": "【初見】最終回？最後の神殿へ！嫁候補没収が続く中、リンクは誰とエンディングを迎えるのか【ゼルダの伝説 時のオカリナ】",
+      "published_at": "2026-12-03T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/kYFIWEiKNYI/maxresdefault.jpg",
+      "duration_sec": 19570,
+      "count": 3,
+      "chat_total": 2183,
+      "comments_per_hour": 401.574,
+      "detail_path": "/data/vods/kYFIWEiKNYI.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "_oyqgOwXcgY",
       "vod_url": "https://www.youtube.com/watch?v=_oyqgOwXcgY",
@@ -663,19 +676,6 @@
       "chat_total": 1063,
       "comments_per_hour": 234.227,
       "detail_path": "/data/vods/DFJ6L1ESayE.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "Y8YpU6kQ6io",
-      "vod_url": "https://www.youtube.com/watch?v=Y8YpU6kQ6io",
-      "title": "【初見】メチャ気持ちよくなれると評判の鬼武者新作【鬼武者 Way of the Sword】",
-      "published_at": "2026-10-04T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/Y8YpU6kQ6io/maxresdefault.jpg",
-      "duration_sec": 19032,
-      "count": 3,
-      "chat_total": 1546,
-      "comments_per_hour": 292.434,
-      "detail_path": "/data/vods/Y8YpU6kQ6io.json",
       "provider": "youtube"
     },
     {
