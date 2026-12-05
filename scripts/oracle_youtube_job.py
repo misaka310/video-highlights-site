@@ -2324,7 +2324,13 @@ def main() -> int:
                     print(f"selected caption_retry video_id={video_id}", flush=True)
         if not video_urls and not caption_retry_urls:
             raise OracleJobFailure("handoff_configuration", "YOUTUBE_ORACLE_STREAMS_URL or video URL is required", stage="archive_selection", reason_code="streams_or_video_url_missing")
-        if len(video_urls) == 1 and not caption_retry_urls:
+        if len(video_urls) == 1 and not caption_retry_urls and not args.streams_url:
+            # The single-archive path is reserved for explicit --video-url
+            # requests, whose failure is still reported (docs/OPERATIONS.md).
+            # A scheduled streams selection always goes through the batch
+            # path, even when it holds one archive, so a members-only
+            # archive is excluded from future runs instead of failing this
+            # run and notifying a failure.
             results = [run(video_urls[0])]
         elif caption_retry_urls:
             results = run_batch(video_urls, caption_retry_urls=caption_retry_urls)
