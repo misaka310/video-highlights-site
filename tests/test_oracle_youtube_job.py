@@ -1441,6 +1441,102 @@ class OracleYoutubeJobTests(unittest.TestCase):
             ]
         )
 
+    def test_main_uses_batch_path_for_single_streams_selection(self):
+        with tempfile.TemporaryDirectory() as raw_dir:
+            cookie_path = Path(raw_dir) / "youtube-cookies.txt"
+            cookie_path.write_text("", encoding="utf-8")
+            state = {"processed_video_ids": [], "discovered_stream_records": []}
+            with patch.dict(
+                os.environ,
+                {
+                    "YOUTUBE_ORACLE_STREAMS_URL": "https://www.youtube.com/@dotitube/streams",
+                    "YOUTUBE_ORACLE_COOKIES_PATH": str(cookie_path),
+                },
+                clear=True,
+            ), patch.object(sys, "argv", ["oracle_youtube_job"]), patch.object(
+                oracle_youtube_job,
+                "_utc_now",
+                return_value=dt.datetime(2026, 12, 5, tzinfo=dt.timezone.utc),
+            ), patch.object(
+                oracle_youtube_job,
+                "_resolve_stream_archive_records",
+                return_value=[{"id": "sAuw-ifb2uY", "upload_date": "20261204"}],
+            ), patch.object(
+                oracle_youtube_job, "_read_published_video_ids", return_value=set()
+            ), patch.object(
+                oracle_youtube_job, "_read_state", return_value=state
+            ), patch.object(
+                oracle_youtube_job, "_write_state"
+            ), patch.object(
+                oracle_youtube_job, "run_batch", return_value=[]
+            ) as run_batch, patch.object(
+                oracle_youtube_job, "run"
+            ) as single_run, patch.object(
+                oracle_youtube_job, "_notify"
+            ):
+                exit_code = oracle_youtube_job.main()
+
+        self.assertEqual(exit_code, 0)
+        run_batch.assert_called_once_with(["https://www.youtube.com/watch?v=sAuw-ifb2uY"])
+        single_run.assert_not_called()
+
+    def test_main_streams_run_succeeds_when_only_selection_is_members_only(self):
+        def fake_prepare(_video_url, _work_dir, *_args, **_kwargs):
+            raise oracle_youtube_job.OracleJobFailure(
+                "youtube_access_failure",
+                "members-only content",
+                stage="youtube_access",
+                reason_code="youtube_membership_required",
+            )
+
+        with tempfile.TemporaryDirectory() as raw_dir:
+            cookie_path = Path(raw_dir) / "youtube-cookies.txt"
+            cookie_path.write_text("", encoding="utf-8")
+            state_path = Path(raw_dir) / "state.json"
+            state_path.write_text("{}", encoding="utf-8")
+            env = {
+                "YOUTUBE_ORACLE_STREAMS_URL": "https://www.youtube.com/@dotitube/streams",
+                "YOUTUBE_ORACLE_COOKIES_PATH": str(cookie_path),
+                "YOUTUBE_ORACLE_BUNDLE_UPLOAD_URL": "https://par.example/upload",
+                "YOUTUBE_ORACLE_WORK_ROOT": raw_dir,
+                "YOUTUBE_ORACLE_STATE_PATH": str(state_path),
+            }
+            output = StringIO()
+            with patch.dict(os.environ, env, clear=True), patch.object(
+                sys, "argv", ["oracle_youtube_job"]
+            ), patch.object(
+                oracle_youtube_job,
+                "_utc_now",
+                return_value=dt.datetime(2026, 12, 5, tzinfo=dt.timezone.utc),
+            ), patch.object(
+                oracle_youtube_job,
+                "_resolve_stream_archive_records",
+                return_value=[{"id": "sAuw-ifb2uY", "upload_date": "20261204"}],
+            ), patch.object(
+                oracle_youtube_job, "_read_published_video_ids", return_value=set()
+            ), patch.object(
+                oracle_youtube_job, "_read_caption_ids", return_value=set()
+            ), patch.object(
+                oracle_youtube_job, "_prepare_material", side_effect=fake_prepare
+            ), patch.object(
+                oracle_youtube_job, "_notify"
+            ) as notify, redirect_stdout(output):
+                exit_code = oracle_youtube_job.main()
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(exit_code, 0)
+        notify.assert_called_once_with(None, failures=[])
+        self.assertNotIn("failure_records", state)
+        self.assertEqual(len(state["excluded_video_ids"]), 1)
+        self.assertEqual(state["excluded_video_ids"][0]["video_id"], "sAuw-ifb2uY")
+        self.assertEqual(
+            state["excluded_video_ids"][0]["reason_code"], "youtube_membership_required"
+        )
+        self.assertIn(
+            "oracle YouTube job complete: videos=0 selected=1 prepared=0 skipped=0 excluded=1",
+            output.getvalue(),
+        )
+
     def test_single_run_marks_members_only_failure_excluded(self):
         with tempfile.TemporaryDirectory() as raw_dir:
             state_path = Path(raw_dir) / "state.json"
