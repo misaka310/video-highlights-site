@@ -1,7 +1,33 @@
 {
-  "updated_at": "2026-12-04T06:19:52+09:00",
-  "next_update_at": "2026-12-04T00:00:00+00:00",
+  "updated_at": "2026-12-07T07:15:06+09:00",
+  "next_update_at": "2026-12-07T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "KqGshd9_iMM",
+      "vod_url": "https://www.youtube.com/watch?v=KqGshd9_iMM",
+      "title": "ギャンブル祈祷隠者で目指せカンストチャレンジ！【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-06T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/KqGshd9_iMM/maxresdefault.jpg",
+      "duration_sec": 18077,
+      "count": 3,
+      "chat_total": 1556,
+      "comments_per_hour": 309.874,
+      "detail_path": "/data/vods/KqGshd9_iMM.json",
+      "provider": "youtube"
+    },
+    {
+      "vod_id": "LvCid-dc7pU",
+      "vod_url": "https://www.youtube.com/watch?v=LvCid-dc7pU",
+      "title": "祈祷隠者で目指せカンストチャレンジ！【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-05T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/LvCid-dc7pU/maxresdefault.jpg",
+      "duration_sec": 30234,
+      "count": 3,
+      "chat_total": 3507,
+      "comments_per_hour": 417.583,
+      "detail_path": "/data/vods/LvCid-dc7pU.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "kYFIWEiKNYI",
       "vod_url": "https://www.youtube.com/watch?v=kYFIWEiKNYI",
@@ -650,32 +676,6 @@
       "chat_total": 1152,
       "comments_per_hour": 305.57,
       "detail_path": "/data/vods/qL4SiEu0qTQ.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "ZGI0fBZHlts",
-      "vod_url": "https://www.youtube.com/watch?v=ZGI0fBZHlts",
-      "title": "【検証】一番使用数の低い夜渡りでカンストに行けるのか？【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-07T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/ZGI0fBZHlts/maxresdefault.jpg",
-      "duration_sec": 12988,
-      "count": 3,
-      "chat_total": 1209,
-      "comments_per_hour": 335.109,
-      "detail_path": "/data/vods/ZGI0fBZHlts.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "DFJ6L1ESayE",
-      "vod_url": "https://www.youtube.com/watch?v=DFJ6L1ESayE",
-      "title": "【初見】メチャ気持ちよくなれると評判の鬼武者新作【鬼武者 Way of the Sword】",
-      "published_at": "2026-10-06T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/DFJ6L1ESayE/maxresdefault.jpg",
-      "duration_sec": 16338,
-      "count": 3,
-      "chat_total": 1063,
-      "comments_per_hour": 234.227,
-      "detail_path": "/data/vods/DFJ6L1ESayE.json",
       "provider": "youtube"
     },
     {
