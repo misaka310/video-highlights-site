@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-09T06:24:43+09:00",
-  "next_update_at": "2026-12-09T00:00:00+00:00",
+  "updated_at": "2026-12-10T06:21:39+09:00",
+  "next_update_at": "2026-12-10T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "pgkFplzLUdo",
+      "vod_url": "https://www.youtube.com/watch?v=pgkFplzLUdo",
+      "title": "超話題！命を懸けたロシアンルーレットをどちらかが倒れるまでやろうよ【PUKEY GODDESS SHOT TRICK】※ネタバレあり",
+      "published_at": "2026-12-09T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/pgkFplzLUdo/maxresdefault.jpg",
+      "duration_sec": 17102,
+      "count": 3,
+      "chat_total": 1891,
+      "comments_per_hour": 398.059,
+      "detail_path": "/data/vods/pgkFplzLUdo.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "3fPextdafF8",
       "vod_url": "https://www.youtube.com/watch?v=3fPextdafF8",
@@ -663,19 +676,6 @@
       "chat_total": 1686,
       "comments_per_hour": 410.802,
       "detail_path": "/data/vods/Qpo6FsOMLJs.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "r1XlMlruf8s",
-      "vod_url": "https://www.youtube.com/watch?v=r1XlMlruf8s",
-      "title": "下手くそは苦手キャラで深度5へ行けるのか？【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-10T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/r1XlMlruf8s/maxresdefault.jpg",
-      "duration_sec": 25874,
-      "count": 3,
-      "chat_total": 2499,
-      "comments_per_hour": 347.7,
-      "detail_path": "/data/vods/r1XlMlruf8s.json",
       "provider": "youtube"
     },
     {
