@@ -1,7 +1,33 @@
 {
-  "updated_at": "2026-12-10T06:21:39+09:00",
-  "next_update_at": "2026-12-10T00:00:00+00:00",
+  "updated_at": "2026-12-12T06:51:22+09:00",
+  "next_update_at": "2026-12-12T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "VXLJNesCS24",
+      "vod_url": "https://www.youtube.com/watch?v=VXLJNesCS24",
+      "title": "フロムオタクの放課後勉強会へようこそ【ARMORED CORE PRISONER’S VIGIL/The Duskbloods】",
+      "published_at": "2026-12-11T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/VXLJNesCS24/maxresdefault.jpg",
+      "duration_sec": 4981,
+      "count": 3,
+      "chat_total": 482,
+      "comments_per_hour": 348.364,
+      "detail_path": "/data/vods/VXLJNesCS24.json",
+      "provider": "youtube"
+    },
+    {
+      "vod_id": "5kKU_ftk9Ec",
+      "vod_url": "https://www.youtube.com/watch?v=5kKU_ftk9Ec",
+      "title": "フロム新作予想しながら、朝まで徹夜で祈祷隠者カンストチャレンジ！【ナイトレイン/ELDEN RING NIGHTREIGN】→GameAwards2026同時視聴",
+      "published_at": "2026-12-10T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/5kKU_ftk9Ec/maxresdefault.jpg",
+      "duration_sec": 24609,
+      "count": 3,
+      "chat_total": 1220,
+      "comments_per_hour": 178.471,
+      "detail_path": "/data/vods/5kKU_ftk9Ec.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "pgkFplzLUdo",
       "vod_url": "https://www.youtube.com/watch?v=pgkFplzLUdo",
@@ -650,32 +676,6 @@
       "chat_total": 1792,
       "comments_per_hour": 477.831,
       "detail_path": "/data/vods/3qJvTukzhSQ.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "fdPbMNaGSNo",
-      "vod_url": "https://www.youtube.com/watch?v=fdPbMNaGSNo",
-      "title": "【現在4～】苦手キャラでも深度5へ行けるのか？【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-12T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/fdPbMNaGSNo/maxresdefault.jpg",
-      "duration_sec": 16469,
-      "count": 3,
-      "chat_total": 1797,
-      "comments_per_hour": 392.811,
-      "detail_path": "/data/vods/fdPbMNaGSNo.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "Qpo6FsOMLJs",
-      "vod_url": "https://www.youtube.com/watch?v=Qpo6FsOMLJs",
-      "title": "【SW解説求】自認グローグーの母(無免許)銀河一の走り屋となる【スター・ウォーズ：ギャラクティック・レーサー】",
-      "published_at": "2026-10-11T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/Qpo6FsOMLJs/maxresdefault.jpg",
-      "duration_sec": 14775,
-      "count": 3,
-      "chat_total": 1686,
-      "comments_per_hour": 410.802,
-      "detail_path": "/data/vods/Qpo6FsOMLJs.json",
       "provider": "youtube"
     },
     {
