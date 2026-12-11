@@ -1,0 +1,80 @@
+{
+  "vod_id": "VXLJNesCS24",
+  "vod_url": "https://www.youtube.com/watch?v=VXLJNesCS24",
+  "title": "フロムオタクの放課後勉強会へようこそ【ARMORED CORE PRISONER’S VIGIL/The Duskbloods】",
+  "published_at": "2026-12-11T00:00:00+00:00",
+  "thumbnail_url": "https://i.ytimg.com/vi/VXLJNesCS24/maxresdefault.jpg",
+  "duration_sec": 4981,
+  "count": 3,
+  "chat_total": 482,
+  "comments_per_hour": 348.364,
+  "items": [
+    {
+      "rank": 1,
+      "id": "VXLJNesCS24_3590_3690",
+      "start_sec": 3590,
+      "end_sec": 3690,
+      "duration_sec": 100,
+      "start_time": "00:59:50",
+      "end_time": "01:01:30",
+      "reason": "Chat activity spike around 0h59m50s (z-score=4.507).",
+      "headline": "オスプレイヤー、南極突破の感覚",
+      "tags": [
+        "ww"
+      ],
+      "watch_url": "https://www.youtube.com/watch?v=VXLJNesCS24&t=3590s",
+      "screenshot_url": "/data/segment-thumbnails/VXLJNesCS24/VXLJNesCS24_3590_3690.webp"
+    },
+    {
+      "rank": 2,
+      "id": "VXLJNesCS24_390_490",
+      "start_sec": 390,
+      "end_sec": 490,
+      "duration_sec": 100,
+      "start_time": "00:06:30",
+      "end_time": "00:08:10",
+      "reason": "Chat activity spike around 0h6m30s (z-score=2.717).",
+      "tags": [],
+      "watch_url": "https://www.youtube.com/watch?v=VXLJNesCS24&t=390s",
+      "screenshot_url": "/data/segment-thumbnails/VXLJNesCS24/VXLJNesCS24_390_490.webp"
+    },
+    {
+      "rank": 3,
+      "id": "VXLJNesCS24_2260_2350",
+      "start_sec": 2260,
+      "end_sec": 2350,
+      "duration_sec": 90,
+      "start_time": "00:37:40",
+      "end_time": "00:39:10",
+      "reason": "Chat activity spike around 0h37m40s (z-score=2.717).",
+      "headline": "4本足は人型ACと異なる期待",
+      "tags": [
+        "ww",
+        "ホラー"
+      ],
+      "watch_url": "https://www.youtube.com/watch?v=VXLJNesCS24&t=2260s",
+      "screenshot_url": "/data/segment-thumbnails/VXLJNesCS24/VXLJNesCS24_2260_2350.webp"
+    }
+  ],
+  "activity_map": {
+    "bucket_sec": 10,
+    "duration_sec": 4981,
+    "last_comment_sec": 4980,
+    "buckets": [
+      1, 0, 1, 0, 1, 3, 2, 1, 0, 0, 1, 2, 2, 2, 0, 0, 2, 0, 1, 3, 3, 1, 1, 1, 5, 0, 0, 0, 1, 2, 1, 1, 2, 1, 0, 3, 1, 1, 0, 0,
+      0, 4, 0, 1, 1, 2, 4, 0, 1, 2, 3, 0, 0, 2, 0, 0, 3, 1, 2, 4, 0, 1, 2, 1, 1, 1, 3, 3, 0, 2, 0, 0, 2, 0, 2, 1, 0, 1, 1, 0,
+      1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+      0, 0, 1, 0, 0, 2, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 3, 2, 2, 0, 3, 2, 1, 0,
+      2, 0, 1, 0, 2, 2, 1, 1, 0, 0, 3, 0, 2, 1, 1, 1, 0, 0, 4, 0, 1, 0, 0, 0, 2, 0, 0, 2, 1, 0, 0, 0, 2, 2, 1, 2, 0, 0, 0, 0,
+      1, 2, 2, 2, 2, 0, 3, 0, 2, 1, 2, 2, 0, 0, 0, 1, 0, 0, 4, 0, 0, 1, 1, 1, 0, 0, 1, 3, 4, 3, 1, 0, 4, 3, 3, 1, 0, 1, 0, 0,
+      0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 0, 1, 1, 0, 1, 1, 2, 1, 4, 0, 0, 1, 1, 1, 0, 2, 0, 0, 1, 1, 1, 0, 1,
+      0, 1, 0, 0, 2, 2, 0, 0, 2, 0, 1, 3, 0, 0, 1, 1, 2, 1, 0, 0, 1, 1, 0, 2, 4, 3, 0, 2, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0,
+      0, 2, 2, 4, 5, 1, 3, 1, 2, 0, 1, 1, 2, 0, 2, 4, 1, 1, 2, 0, 2, 0, 0, 3, 1, 2, 1, 3, 0, 2, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1,
+      1, 5, 0, 2, 1, 1, 6, 1, 1, 3, 0, 2, 0, 1, 2, 2, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 2, 1, 2, 0, 2, 1, 1, 2,
+      1, 0, 2, 2, 3, 2, 0, 1, 0, 2, 2, 1, 4, 5, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 2, 0, 0, 3, 1, 3, 1, 0, 0, 0, 0, 2, 2, 0, 1, 0,
+      0, 0, 1, 2, 0, 2, 0, 1, 2, 2, 2, 2, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 4, 1, 2, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 2,
+      3, 2, 1, 0, 1, 0, 0, 0, 1, 1, 0, 2, 0, 2, 0, 3, 2, 3, 0, 0
+    ]
+  },
+  "provider": "youtube"
+}
