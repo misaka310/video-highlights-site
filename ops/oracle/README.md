@@ -114,7 +114,15 @@ is recorded in a bounded `excluded_video_ids` state list (video ID, reason code,
 and timestamp only) and is never selected again, because the production account
 can never obtain the required channel membership. An excluded archive produces
 no failure record and no daily failure notification; deleting its exclusion
-record makes it eligible again on the next run. A fixed
+record makes it eligible again on the next run. A missing live-chat artifact
+(`live_chat_artifact_missing`) is different: it stays a normal recorded and
+notified failure while recent, because YouTube processing usually finishes
+within a few days. Once `failure_records` show the same archive failing with
+that reason on four distinct days, the run treats the replay as unavailable
+from YouTube's side. The record is kept and the archive is counted under
+`unfixable=` in the batch summary, but the failure neither fails the job nor
+sends a Discord failure notification. The archive remains eligible for later
+selection, so a replay that appears afterwards is still picked up. A fixed
 `YOUTUBE_ORACLE_VIDEO_URL` remains supported as a one-video manual fallback
 when streams discovery is unset.
 That direct-video path also checks the published `data/vod_index.json` IDs

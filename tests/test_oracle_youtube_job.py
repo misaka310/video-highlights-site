@@ -1325,6 +1325,163 @@ class OracleYoutubeJobTests(unittest.TestCase):
         self.assertIn("batch preparation summary: selected=2 prepared=1 skipped=0 excluded=1", output.getvalue())
         self.assertIn("excluded video_id=0QhUIjofS3s category=youtube_access_failure", output.getvalue())
 
+    @staticmethod
+    def _live_chat_missing_records(video_id, days):
+        return [
+            {
+                "video_id": video_id,
+                "failed_at": f"2026-12-{day:02d}T21:07:00Z",
+                "category": "live_chat_zero",
+                "stage": "live_chat",
+                "reason_code": "live_chat_artifact_missing",
+            }
+            for day in days
+        ]
+
+    def _batch_env(self, raw_dir, state):
+        cookies_path = Path(raw_dir) / "youtube-cookies.txt"
+        cookies_path.write_text("", encoding="utf-8")
+        state_path = Path(raw_dir) / "state.json"
+        state_path.write_text(json.dumps(state), encoding="utf-8")
+        return {
+            "YOUTUBE_ORACLE_COOKIES_PATH": str(cookies_path),
+            "YOUTUBE_ORACLE_BUNDLE_UPLOAD_URL": "https://par.example/upload",
+            "YOUTUBE_ORACLE_WORK_ROOT": raw_dir,
+            "YOUTUBE_ORACLE_STATE_PATH": str(state_path),
+        }, state_path
+
+    def test_batch_suppresses_live_chat_missing_on_the_fourth_distinct_day(self):
+        def fake_prepare(video_url, _work_dir, *_args, **_kwargs):
+            video_id = oracle_youtube_job.parse_youtube_video_id(video_url)
+            if video_id == "aTCWAb8wRd8":
+                raise oracle_youtube_job.OracleJobFailure(
+                    "live_chat_zero",
+                    "yt-dlp returned no live chat file",
+                    stage="live_chat",
+                    reason_code="live_chat_artifact_missing",
+                )
+            return {
+                "video_id": video_id,
+                "manifest": {"vod_id": video_id},
+                "media_files": {},
+                "captions_file": None,
+                "chat_total": 1,
+                "highlights": 1,
+                "media_bytes": 0,
+            }
+
+        with tempfile.TemporaryDirectory() as raw_dir:
+            env, state_path = self._batch_env(
+                raw_dir,
+                {"failure_records": self._live_chat_missing_records("aTCWAb8wRd8", (2, 3, 4))},
+            )
+            output = StringIO()
+            with patch.dict(os.environ, env), patch.object(
+                oracle_youtube_job,
+                "_utc_now",
+                return_value=dt.datetime(2026, 12, 5, tzinfo=dt.timezone.utc),
+            ), patch.object(
+                oracle_youtube_job, "_prepare_material", side_effect=fake_prepare
+            ), patch.object(
+                oracle_youtube_job, "create_material_batch_bundle"
+            ), patch.object(
+                oracle_youtube_job, "upload_bundle_to_url"
+            ), patch.object(
+                oracle_youtube_job, "_dispatch_github"
+            ), redirect_stdout(output):
+                results = oracle_youtube_job.run_batch(
+                    [
+                        "https://www.youtube.com/watch?v=aTCWAb8wRd8",
+                        "https://www.youtube.com/watch?v=930HUhvRKHc",
+                    ]
+                )
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+
+        self.assertEqual([item["video_id"] for item in results], ["930HUhvRKHc"])
+        self.assertIn("unfixable video_id=aTCWAb8wRd8 category=live_chat_zero", output.getvalue())
+        self.assertIn("unfixable=1", output.getvalue())
+        self.assertEqual(len(state["failure_records"]), 4)
+
+    def test_batch_still_fails_job_when_live_chat_missing_is_recent(self):
+        def fake_prepare(_video_url, _work_dir, *_args, **_kwargs):
+            raise oracle_youtube_job.OracleJobFailure(
+                "live_chat_zero",
+                "yt-dlp returned no live chat file",
+                stage="live_chat",
+                reason_code="live_chat_artifact_missing",
+            )
+
+        with tempfile.TemporaryDirectory() as raw_dir:
+            env, _state_path = self._batch_env(
+                raw_dir,
+                {"failure_records": self._live_chat_missing_records("aTCWAb8wRd8", (3, 4))},
+            )
+            with patch.dict(os.environ, env), patch.object(
+                oracle_youtube_job,
+                "_utc_now",
+                return_value=dt.datetime(2026, 12, 5, tzinfo=dt.timezone.utc),
+            ), patch.object(
+                oracle_youtube_job, "_prepare_material", side_effect=fake_prepare
+            ), redirect_stdout(StringIO()):
+                with self.assertRaises(oracle_youtube_job.OracleJobFailure) as caught:
+                    oracle_youtube_job.run_batch(
+                        ["https://www.youtube.com/watch?v=aTCWAb8wRd8"]
+                    )
+
+        self.assertEqual(caught.exception.reason_code, "no_archives_prepared")
+
+    def test_main_does_not_notify_when_only_failure_is_unfixable_live_chat(self):
+        def fake_prepare(_video_url, _work_dir, *_args, **_kwargs):
+            raise oracle_youtube_job.OracleJobFailure(
+                "live_chat_zero",
+                "yt-dlp returned no live chat file",
+                stage="live_chat",
+                reason_code="live_chat_artifact_missing",
+            )
+
+        with tempfile.TemporaryDirectory() as raw_dir:
+            cookie_path = Path(raw_dir) / "youtube-cookies.txt"
+            cookie_path.write_text("", encoding="utf-8")
+            state_path = Path(raw_dir) / "state.json"
+            state_path.write_text(
+                json.dumps(
+                    {"failure_records": self._live_chat_missing_records("aTCWAb8wRd8", (2, 3, 4))}
+                ),
+                encoding="utf-8",
+            )
+            env = {
+                "YOUTUBE_ORACLE_STREAMS_URL": "https://www.youtube.com/@dotitube/streams",
+                "YOUTUBE_ORACLE_COOKIES_PATH": str(cookie_path),
+                "YOUTUBE_ORACLE_BUNDLE_UPLOAD_URL": "https://par.example/upload",
+                "YOUTUBE_ORACLE_WORK_ROOT": raw_dir,
+                "YOUTUBE_ORACLE_STATE_PATH": str(state_path),
+            }
+            output = StringIO()
+            with patch.dict(os.environ, env, clear=True), patch.object(
+                sys, "argv", ["oracle_youtube_job"]
+            ), patch.object(
+                oracle_youtube_job,
+                "_utc_now",
+                return_value=dt.datetime(2026, 12, 5, tzinfo=dt.timezone.utc),
+            ), patch.object(
+                oracle_youtube_job,
+                "_resolve_stream_archive_records",
+                return_value=[{"id": "aTCWAb8wRd8", "upload_date": "20261201"}],
+            ), patch.object(
+                oracle_youtube_job, "_read_published_video_ids", return_value=set()
+            ), patch.object(
+                oracle_youtube_job, "_read_caption_ids", return_value=set()
+            ), patch.object(
+                oracle_youtube_job, "_prepare_material", side_effect=fake_prepare
+            ), patch.object(
+                oracle_youtube_job, "_notify"
+            ) as notify, redirect_stdout(output):
+                exit_code = oracle_youtube_job.main()
+
+        self.assertEqual(exit_code, 0)
+        notify.assert_not_called()
+        self.assertIn("discord notification suppressed: event=failure", output.getvalue())
+
     def test_excluded_archive_is_not_selected_on_the_next_run(self):
         now = dt.datetime(2026, 10, 15, tzinfo=dt.timezone.utc)
         records = [
