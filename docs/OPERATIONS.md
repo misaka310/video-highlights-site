@@ -98,6 +98,7 @@ python scripts/update_vods.py --youtube-url 'https://www.youtube.com/watch?v=WGT
 - Oracleジョブはyt-dlpとffmpegを専用のprocess groupで起動し、主プロセス終了後に残った同groupの子プロセスを停止してから次の処理へ進む。コマンドがtimeoutした場合も同groupを停止してから失敗・再試行を扱う。
 - 複数件のバッチ処理では、1件の失敗を隔離して残りを1つのbundleへ渡す。全件失敗のときだけ失敗終了する。失敗した配信は未処理のまま残り、翌日のtimer実行で再試行される。
 - yt-dlpがメンバー限定コンテンツを返した配信（`reason=youtube_membership_required`）は、productionアカウントに必要なチャンネルメンバー権限がなく何度再試行しても取得できないため、失敗として扱わずstateの`excluded_video_ids`へ永続除外する。除外した配信は以降の定期選択候補に入らず、failure_recordsにも残さない。除外recordはvideo ID・理由コード・時刻だけを保存し、60日保持・最大500件で切り詰める。手動の`--video-url`指定でメンバー限定配信を取得した場合も、その試行の失敗通知を出したうえで以後の自動選択から除外する。選択候補がすべて除外だった日は、bundle送出もGitHub dispatchも行わず正常終了する。
+- ライブチャットartifact未生成（`reason=live_chat_artifact_missing`）は、通常はYouTube側の処理待ちで後日の再試行で復旧するため、従来どおり失敗として記録・通知する。ただし同一配信が異なる4日間にわたって同じ理由で失敗した場合、その配信のチャットリプレイはYouTube側から提供されないものとして扱い、failure_recordsへ記録だけを残して、ジョブの失敗終了とDiscord失敗通知の対象から外す（journalへ`unfixable`として出し、バッチ集計では`unfixable=`に数える）。その配信は未処理のまま選択候補に残るため、後日リプレイが生成されれば通常どおり取得される。その配信だけが失敗した日は正常終了する。手動の`--video-url`指定の実行では、この抑制は適用せず従来どおり失敗として扱う。
 
 ### Oracle → Actions 一時素材
 

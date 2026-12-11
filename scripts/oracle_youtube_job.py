@@ -87,6 +87,14 @@ STREAM_DISCOVERY_DATE_BUFFER_DAYS = 2
 MAX_FAILURE_RECORDS = 500
 FAILURE_RECORD_RETENTION_DAYS = PUBLIC_VOD_RETENTION_DAYS
 MEMBERSHIP_ONLY_REASON_CODE = "youtube_membership_required"
+LIVE_CHAT_MISSING_REASON_CODE = "live_chat_artifact_missing"
+# A missing live-chat artifact is usually YouTube still processing a fresh
+# archive, and the daily retries recorded in failure_records recover it
+# within a few days.  Once the same archive has failed with this reason on
+# this many distinct days, the chat replay is treated as unavailable from
+# YouTube's side: the failure record stays for diagnostics, but it no longer
+# fails the batch or triggers a Discord failure notification.
+LIVE_CHAT_MISSING_UNFIXABLE_DAYS = 4
 MAX_EXCLUDED_RECORDS = 500
 CAPTION_RETRY_STATE_VERSION = 1
 MAX_CAPTION_RETRY_RECORDS = 500
@@ -1640,6 +1648,30 @@ def _failure_records_since(
     return sorted(new_records, key=lambda record: (record["failed_at"], record["video_id"]))
 
 
+def _failure_record_days(state: dict[str, Any], video_id: str, reason_code: str) -> set[str]:
+    """Distinct UTC days on which one archive failed with one reason."""
+
+    return {
+        record["failed_at"][:10]
+        for record in _normalized_failure_records(state)
+        if record["video_id"] == video_id and record["reason_code"] == reason_code
+    }
+
+
+def _is_unfixable_live_chat_failure(video_id: str, reason_code: str, state: dict[str, Any]) -> bool:
+    """Whether a failure is a long-standing YouTube-side live-chat absence.
+
+    Only live_chat_artifact_missing can become unfixable this way, and only
+    after the daily retries already persisted in failure_records span
+    LIVE_CHAT_MISSING_UNFIXABLE_DAYS distinct days.  Every other failure
+    keeps the existing record, retry and notification handling.
+    """
+
+    if reason_code != LIVE_CHAT_MISSING_REASON_CODE:
+        return False
+    return len(_failure_record_days(state, video_id, reason_code)) >= LIVE_CHAT_MISSING_UNFIXABLE_DAYS
+
+
 def _render_site_url() -> str | None:
     config_path = REPOSITORY_ROOT / "config" / "site.json"
     try:
@@ -2020,6 +2052,7 @@ def run_batch(video_urls: list[str], *, caption_retry_urls: list[str] | None = N
     caption_retry_outcomes: dict[str, Any] = {}
     caption_retry_failures = 0
     excluded_count = 0
+    unfixable_count = 0
     try:
         batch_directory = tempfile.TemporaryDirectory(prefix="batch-", dir=work_root)
     except OSError:
@@ -2055,6 +2088,20 @@ def run_batch(video_urls: list[str], *, caption_retry_urls: list[str] | None = N
                 # The skipped video stays unprocessed and the next timer run
                 # retries it.
                 _record_failure(video_id, exc)
+                if _is_unfixable_live_chat_failure(video_id, exc.reason_code, _read_state()):
+                    # The same archive has now missed its live-chat replay on
+                    # enough distinct days that YouTube is treated as never
+                    # providing it.  The failure record above stays for
+                    # diagnostics, but this failure no longer counts toward
+                    # failing the batch or notifying Discord.
+                    unfixable_count += 1
+                    print(
+                        f"unfixable video_id={video_id} category={exc.category}"
+                        f" stage={exc.stage} reason={exc.reason_code}"
+                        f" result=failure_notification_suppressed",
+                        flush=True,
+                    )
+                    continue
                 print(
                     f"skipped video_id={video_id} category={exc.category}"
                     f" stage={exc.stage} reason={exc.reason_code}",
@@ -2139,11 +2186,12 @@ def run_batch(video_urls: list[str], *, caption_retry_urls: list[str] | None = N
             f" skipped={max(0, len(video_urls) - len(results) - excluded_count)}"
             f" excluded={excluded_count} caption_retries={len(caption_retry_urls)}"
             f" caption_retries_prepared={len(caption_updates)}"
-            f" caption_retry_failures={caption_retry_failures}",
+            f" caption_retry_failures={caption_retry_failures}"
+            f" unfixable={unfixable_count}",
             flush=True,
         )
         if not results and not caption_updates:
-            if video_urls and excluded_count < len(video_urls):
+            if video_urls and excluded_count + unfixable_count < len(video_urls):
                 raise OracleJobFailure(
                     "yt_dlp_failure",
                     "no YouTube archives could be prepared",
@@ -2346,7 +2394,30 @@ def main() -> int:
                 )
             else:
                 _mark_processed(result["video_id"])
-        _notify(None, failures=_failure_records_since(failure_record_baseline))
+        new_failures = _failure_records_since(failure_record_baseline)
+        notification_state = _read_state()
+        notifiable_failures = [
+            record
+            for record in new_failures
+            if not _is_unfixable_live_chat_failure(
+                record["video_id"], record["reason_code"], notification_state
+            )
+        ]
+        if notifiable_failures:
+            _notify(None, failures=notifiable_failures)
+        elif new_failures:
+            # Every new failure is a long-standing YouTube-side live-chat
+            # absence.  Skip _notify entirely so it cannot send a recovery
+            # notification for an archive that is still failing; the stored
+            # failure state is left untouched and a later genuine recovery
+            # still notifies.
+            print(
+                "discord notification suppressed: event=failure"
+                f" reason={LIVE_CHAT_MISSING_REASON_CODE}_unfixable",
+                flush=True,
+            )
+        else:
+            _notify(None, failures=[])
         excluded_ids_now = _excluded_video_ids(_read_state())
         excluded_runs = [
             video_url for video_url in video_urls
