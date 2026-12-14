@@ -87,6 +87,16 @@ STREAM_DISCOVERY_DATE_BUFFER_DAYS = 2
 MAX_FAILURE_RECORDS = 500
 FAILURE_RECORD_RETENTION_DAYS = PUBLIC_VOD_RETENTION_DAYS
 MEMBERSHIP_ONLY_REASON_CODE = "youtube_membership_required"
+VIDEO_REMOVED_OR_PRIVATE_REASON_CODE = "youtube_video_removed_or_private"
+# Reason codes for archives the production account can never acquire, no
+# matter how often they are retried: members-only content needs a channel
+# membership the account does not have, and a video YouTube reports as
+# removed or private no longer exists for the account.  Both are recorded
+# in excluded_video_ids instead of failing every daily run.
+PERMANENT_EXCLUSION_REASON_CODES = {
+    MEMBERSHIP_ONLY_REASON_CODE,
+    VIDEO_REMOVED_OR_PRIVATE_REASON_CODE,
+}
 LIVE_CHAT_MISSING_REASON_CODE = "live_chat_artifact_missing"
 # A missing live-chat artifact is usually YouTube still processing a fresh
 # archive, and the daily retries recorded in failure_records recover it
@@ -238,8 +248,27 @@ def _run(command: list[str], *, category: str, timeout: int = 900) -> subprocess
     return completed
 
 
+def _is_removed_or_private_video_error(text: str) -> bool:
+    """Whether yt-dlp reports the video itself as removed or private.
+
+    These messages describe the video rather than the account, so they are
+    checked before the sign-in markers below: the private-video message
+    itself contains "sign in".  A bare "video unavailable" is not enough,
+    because yt-dlp also uses it for failures that recover later; it only
+    counts together with removal or private wording.
+    """
+
+    if "removed by the uploader" in text:
+        return True
+    if "video is private" in text or "private video" in text:
+        return True
+    return "video unavailable" in text and ("removed" in text or "private" in text)
+
+
 def _classify_ytdlp_failure(completed: subprocess.CompletedProcess[str]) -> str:
     text = f"{completed.stdout}\n{completed.stderr}".lower()
+    if _is_removed_or_private_video_error(text):
+        return "youtube_video_unavailable_failure"
     if any(marker in text for marker in ("sign in", "authentication", "cookies", "login", "age-restricted")):
         return "cookie_authentication_failure"
     if any(marker in text for marker in ("members-only", "join this channel")):
@@ -318,6 +347,8 @@ def _run_ytdlp(
             reason_code = "yt_dlp_unclassified_error"
         elif category == "youtube_access_failure":
             reason_code = "youtube_membership_required"
+        elif category == "youtube_video_unavailable_failure":
+            reason_code = VIDEO_REMOVED_OR_PRIVATE_REASON_CODE
         elif category.startswith("yt_dlp_"):
             reason_code = category
         else:
@@ -669,7 +700,8 @@ def _excluded_video_ids(state: dict[str, Any]) -> set[str]:
     """Video IDs that can never be published with the production account.
 
     A members-only archive needs channel membership the Oracle account does
-    not have, so retrying it on every timer run can never succeed.  The
+    not have, and a removed or private video no longer exists for the
+    account, so retrying either on every timer run can never succeed.  The
     bounded exclusion list keeps such IDs out of future selection.
     """
 
@@ -1988,9 +2020,9 @@ def run(video_url: str) -> dict[str, Any]:
     try:
         return _run_one(video_url)
     except OracleJobFailure as exc:
-        if exc.reason_code == MEMBERSHIP_ONLY_REASON_CODE:
+        if exc.reason_code in PERMANENT_EXCLUSION_REASON_CODES:
             # Never select this archive again; the run still reports the
-            # membership requirement to the caller.
+            # permanent failure to the caller.
             _mark_video_excluded(video_id, exc.reason_code)
         _record_failure(video_id, exc)
         raise
@@ -2073,10 +2105,11 @@ def run_batch(video_urls: list[str], *, caption_retry_urls: list[str] | None = N
                 prepared = _prepare_material(video_url, root / video_id, ytdlp, deno, cookies)
             except OracleJobFailure as exc:
                 # One bad archive must not block the rest of the daily batch.
-                if exc.reason_code == MEMBERSHIP_ONLY_REASON_CODE:
-                    # A members-only archive can never be published with the
-                    # production account, so it is excluded permanently
-                    # instead of being retried on every timer run.
+                if exc.reason_code in PERMANENT_EXCLUSION_REASON_CODES:
+                    # An archive with a permanent exclusion reason (members-
+                    # only, or removed/private on YouTube's side) can never
+                    # be published, so it is excluded permanently instead of
+                    # being retried on every timer run.
                     _mark_video_excluded(video_id, exc.reason_code)
                     excluded_count += 1
                     print(
