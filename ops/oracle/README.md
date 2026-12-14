@@ -114,7 +114,13 @@ is recorded in a bounded `excluded_video_ids` state list (video ID, reason code,
 and timestamp only) and is never selected again, because the production account
 can never obtain the required channel membership. An excluded archive produces
 no failure record and no daily failure notification; deleting its exclusion
-record makes it eligible again on the next run. A missing live-chat artifact
+record makes it eligible again on the next run. A video that yt-dlp reports
+as removed or private is excluded the same way under
+`youtube_video_removed_or_private`: the classifier matches the removal
+wording ("removed by the uploader") and the private wording ("video is
+private", "private video") in the yt-dlp error, and a bare "Video
+unavailable" only counts together with one of those, because the bare
+message also appears for failures that recover later. A missing live-chat artifact
 (`live_chat_artifact_missing`) is different: it stays a normal recorded and
 notified failure while recent, because YouTube processing usually finishes
 within a few days. Once `failure_records` show the same archive failing with
@@ -162,7 +168,7 @@ empty artifact remains a hard failure.
 
 ## Reading Oracle acquisition diagnostics
 
-Each video failure reports category, stage, and a specific reason code in the journal and bounded state record. The live-chat parser distinguishes a missing artifact, an empty file, invalid JSONL, valid JSON without supported offsets, and an unreadable artifact. Its journal summary contains counts only; it never prints chat text or usernames. Batch preparation reports selected, prepared, skipped, and excluded archive counts plus caption-retry outcomes, so a successful partial batch does not hide skipped videos. A members-only archive is logged as `exclusion video_id=... reason=youtube_membership_required result=excluded_from_future_runs` and is counted under `excluded=` in the batch summary instead of `skipped=`.
+Each video failure reports category, stage, and a specific reason code in the journal and bounded state record. The live-chat parser distinguishes a missing artifact, an empty file, invalid JSONL, valid JSON without supported offsets, and an unreadable artifact. Its journal summary contains counts only; it never prints chat text or usernames. Batch preparation reports selected, prepared, skipped, and excluded archive counts plus caption-retry outcomes, so a successful partial batch does not hide skipped videos. A members-only archive is logged as `exclusion video_id=... reason=youtube_membership_required result=excluded_from_future_runs` and is counted under `excluded=` in the batch summary instead of `skipped=`. A removed or private archive is logged the same way with `reason=youtube_video_removed_or_private`.
 
 ## Refreshing YouTube authentication
 

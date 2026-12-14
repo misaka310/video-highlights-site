@@ -1175,6 +1175,64 @@ class OracleYoutubeJobTests(unittest.TestCase):
         self.assertEqual(caught.exception.reason_code, "youtube_membership_required")
         self.assertEqual(sleep.call_count, 0)
 
+    def test_ytdlp_removed_video_failure_is_not_retried(self):
+        def fake_run(_command, **_kwargs):
+            return SimpleNamespace(
+                returncode=1,
+                stdout="",
+                stderr="ERROR: [youtube] abc: Video unavailable. This video has been removed by the uploader",
+            )
+
+        with patch.object(oracle_youtube_job, "_run_captured", side_effect=fake_run), patch.object(
+            oracle_youtube_job.time, "sleep", return_value=None
+        ) as sleep:
+            with self.assertRaises(oracle_youtube_job.OracleJobFailure) as caught:
+                oracle_youtube_job._run_ytdlp(["yt-dlp"], timeout=10)
+
+        self.assertEqual(caught.exception.category, "youtube_video_unavailable_failure")
+        self.assertEqual(caught.exception.reason_code, "youtube_video_removed_or_private")
+        self.assertEqual(sleep.call_count, 0)
+
+    def test_ytdlp_private_video_failure_is_not_retried(self):
+        def fake_run(_command, **_kwargs):
+            return SimpleNamespace(
+                returncode=1,
+                stdout="",
+                stderr="ERROR: [youtube] abc: Private video. Sign in if you've been granted access to this video.",
+            )
+
+        with patch.object(oracle_youtube_job, "_run_captured", side_effect=fake_run), patch.object(
+            oracle_youtube_job.time, "sleep", return_value=None
+        ) as sleep:
+            with self.assertRaises(oracle_youtube_job.OracleJobFailure) as caught:
+                oracle_youtube_job._run_ytdlp(["yt-dlp"], timeout=10)
+
+        # The private-video message contains "sign in", but it describes the
+        # video, so it must not fall into the cookie authentication bucket.
+        self.assertEqual(caught.exception.category, "youtube_video_unavailable_failure")
+        self.assertEqual(caught.exception.reason_code, "youtube_video_removed_or_private")
+        self.assertEqual(sleep.call_count, 0)
+
+    def test_ytdlp_bare_video_unavailable_stays_unclassified(self):
+        def fake_run(_command, **_kwargs):
+            return SimpleNamespace(
+                returncode=1,
+                stdout="",
+                stderr="ERROR: [youtube] abc: Video unavailable",
+            )
+
+        with patch.object(oracle_youtube_job, "_run_captured", side_effect=fake_run), patch.object(
+            oracle_youtube_job.time, "sleep", return_value=None
+        ) as sleep:
+            with self.assertRaises(oracle_youtube_job.OracleJobFailure) as caught:
+                oracle_youtube_job._run_ytdlp(["yt-dlp"], timeout=10)
+
+        # Without removal or private wording the failure may still recover,
+        # so it keeps the transient retry and unclassified handling.
+        self.assertEqual(caught.exception.category, "yt_dlp_failure")
+        self.assertEqual(caught.exception.reason_code, "yt_dlp_unclassified_error")
+        self.assertEqual(sleep.call_count, oracle_youtube_job.YTDLP_TRANSIENT_RETRY_ATTEMPTS - 1)
+
     def test_chat_download_retries_when_no_artifact_was_written(self):
         calls = {"chat": 0}
 
@@ -1324,6 +1382,64 @@ class OracleYoutubeJobTests(unittest.TestCase):
         self.assertTrue(excluded_record["excluded_at"].endswith("Z"))
         self.assertIn("batch preparation summary: selected=2 prepared=1 skipped=0 excluded=1", output.getvalue())
         self.assertIn("excluded video_id=0QhUIjofS3s category=youtube_access_failure", output.getvalue())
+
+    def test_batch_excludes_removed_archive_instead_of_retrying_it(self):
+        def fake_prepare(video_url, _work_dir, *_args, **_kwargs):
+            video_id = oracle_youtube_job.parse_youtube_video_id(video_url)
+            if video_id == "sYxwriLkyHA":
+                raise oracle_youtube_job.OracleJobFailure(
+                    "youtube_video_unavailable_failure",
+                    "video removed by the uploader",
+                    reason_code="youtube_video_removed_or_private",
+                )
+            return {
+                "video_id": video_id,
+                "manifest": {"vod_id": video_id},
+                "media_files": {},
+                "captions_file": None,
+                "chat_total": 1,
+                "highlights": 1,
+                "media_bytes": 0,
+            }
+
+        with tempfile.TemporaryDirectory() as raw_dir:
+            cookies_path = Path(raw_dir) / "youtube-cookies.txt"
+            cookies_path.write_text("", encoding="utf-8")
+            env = {
+                "YOUTUBE_ORACLE_COOKIES_PATH": str(cookies_path),
+                "YOUTUBE_ORACLE_BUNDLE_UPLOAD_URL": "https://par.example/upload",
+                "YOUTUBE_ORACLE_WORK_ROOT": str(raw_dir),
+                "YOUTUBE_ORACLE_STATE_PATH": str(Path(raw_dir) / "state.json"),
+            }
+            output = StringIO()
+            with patch.dict(os.environ, env), patch.object(
+                oracle_youtube_job, "_prepare_material", side_effect=fake_prepare
+            ), patch.object(
+                oracle_youtube_job, "create_material_batch_bundle"
+            ) as bundle, patch.object(
+                oracle_youtube_job, "upload_bundle_to_url"
+            ), patch.object(
+                oracle_youtube_job, "_dispatch_github"
+            ) as dispatch, redirect_stdout(output):
+                results = oracle_youtube_job.run_batch(
+                    [
+                        "https://www.youtube.com/watch?v=sYxwriLkyHA",
+                        "https://www.youtube.com/watch?v=aTCWAb8wRd8",
+                    ]
+                )
+            state = json.loads(Path(env["YOUTUBE_ORACLE_STATE_PATH"]).read_text(encoding="utf-8"))
+
+        self.assertEqual([item["video_id"] for item in results], ["aTCWAb8wRd8"])
+        self.assertEqual(dispatch.call_args.args[0], ["aTCWAb8wRd8"])
+        bundle.assert_called_once()
+        self.assertEqual(state.get("failure_records"), None)
+        self.assertEqual(len(state["excluded_video_ids"]), 1)
+        excluded_record = state["excluded_video_ids"][0]
+        self.assertEqual(excluded_record["video_id"], "sYxwriLkyHA")
+        self.assertEqual(excluded_record["reason_code"], "youtube_video_removed_or_private")
+        self.assertTrue(excluded_record["excluded_at"].endswith("Z"))
+        self.assertIn("batch preparation summary: selected=2 prepared=1 skipped=0 excluded=1", output.getvalue())
+        self.assertIn("excluded video_id=sYxwriLkyHA category=youtube_video_unavailable_failure", output.getvalue())
 
     @staticmethod
     def _live_chat_missing_records(video_id, days):
@@ -1694,6 +1810,63 @@ class OracleYoutubeJobTests(unittest.TestCase):
             output.getvalue(),
         )
 
+    def test_main_streams_run_succeeds_when_only_selection_is_removed_video(self):
+        def fake_prepare(_video_url, _work_dir, *_args, **_kwargs):
+            raise oracle_youtube_job.OracleJobFailure(
+                "youtube_video_unavailable_failure",
+                "video removed by the uploader",
+                stage="youtube_access",
+                reason_code="youtube_video_removed_or_private",
+            )
+
+        with tempfile.TemporaryDirectory() as raw_dir:
+            cookie_path = Path(raw_dir) / "youtube-cookies.txt"
+            cookie_path.write_text("", encoding="utf-8")
+            state_path = Path(raw_dir) / "state.json"
+            state_path.write_text("{}", encoding="utf-8")
+            env = {
+                "YOUTUBE_ORACLE_STREAMS_URL": "https://www.youtube.com/@dotitube/streams",
+                "YOUTUBE_ORACLE_COOKIES_PATH": str(cookie_path),
+                "YOUTUBE_ORACLE_BUNDLE_UPLOAD_URL": "https://par.example/upload",
+                "YOUTUBE_ORACLE_WORK_ROOT": raw_dir,
+                "YOUTUBE_ORACLE_STATE_PATH": str(state_path),
+            }
+            output = StringIO()
+            with patch.dict(os.environ, env, clear=True), patch.object(
+                sys, "argv", ["oracle_youtube_job"]
+            ), patch.object(
+                oracle_youtube_job,
+                "_utc_now",
+                return_value=dt.datetime(2026, 12, 15, tzinfo=dt.timezone.utc),
+            ), patch.object(
+                oracle_youtube_job,
+                "_resolve_stream_archive_records",
+                return_value=[{"id": "sYxwriLkyHA", "upload_date": "20261211"}],
+            ), patch.object(
+                oracle_youtube_job, "_read_published_video_ids", return_value=set()
+            ), patch.object(
+                oracle_youtube_job, "_read_caption_ids", return_value=set()
+            ), patch.object(
+                oracle_youtube_job, "_prepare_material", side_effect=fake_prepare
+            ), patch.object(
+                oracle_youtube_job, "_notify"
+            ) as notify, redirect_stdout(output):
+                exit_code = oracle_youtube_job.main()
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(exit_code, 0)
+        notify.assert_called_once_with(None, failures=[])
+        self.assertNotIn("failure_records", state)
+        self.assertEqual(len(state["excluded_video_ids"]), 1)
+        self.assertEqual(state["excluded_video_ids"][0]["video_id"], "sYxwriLkyHA")
+        self.assertEqual(
+            state["excluded_video_ids"][0]["reason_code"], "youtube_video_removed_or_private"
+        )
+        self.assertIn(
+            "oracle YouTube job complete: videos=0 selected=1 prepared=0 skipped=0 excluded=1",
+            output.getvalue(),
+        )
+
     def test_single_run_marks_members_only_failure_excluded(self):
         with tempfile.TemporaryDirectory() as raw_dir:
             state_path = Path(raw_dir) / "state.json"
@@ -1717,6 +1890,30 @@ class OracleYoutubeJobTests(unittest.TestCase):
             ["0QhUIjofS3s"],
         )
         self.assertEqual(state["excluded_video_ids"][0]["reason_code"], "youtube_membership_required")
+
+    def test_single_run_marks_removed_video_failure_excluded(self):
+        with tempfile.TemporaryDirectory() as raw_dir:
+            state_path = Path(raw_dir) / "state.json"
+            state_path.write_text("{}", encoding="utf-8")
+            env = {"YOUTUBE_ORACLE_STATE_PATH": str(state_path)}
+            with patch.dict(os.environ, env), patch.object(
+                oracle_youtube_job,
+                "_run_one",
+                side_effect=oracle_youtube_job.OracleJobFailure(
+                    "youtube_video_unavailable_failure",
+                    "video removed by the uploader",
+                    reason_code="youtube_video_removed_or_private",
+                ),
+            ):
+                with self.assertRaises(oracle_youtube_job.OracleJobFailure):
+                    oracle_youtube_job.run("https://www.youtube.com/watch?v=sYxwriLkyHA")
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(
+            [record["video_id"] for record in state["excluded_video_ids"]],
+            ["sYxwriLkyHA"],
+        )
+        self.assertEqual(state["excluded_video_ids"][0]["reason_code"], "youtube_video_removed_or_private")
 
     def test_excluded_records_are_bounded_and_pruned_after_retention(self):
         now = dt.datetime(2026, 10, 15, tzinfo=dt.timezone.utc)
