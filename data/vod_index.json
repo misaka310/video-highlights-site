@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-12T06:51:22+09:00",
-  "next_update_at": "2026-12-12T00:00:00+00:00",
+  "updated_at": "2026-12-15T06:23:53+09:00",
+  "next_update_at": "2026-12-15T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "U9IMPluClwg",
+      "vod_url": "https://www.youtube.com/watch?v=U9IMPluClwg",
+      "title": "フロム怒涛の新情報…祈祷隠者カンストチャレンジ！【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-13T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/U9IMPluClwg/maxresdefault.jpg",
+      "duration_sec": 13924,
+      "count": 3,
+      "chat_total": 1262,
+      "comments_per_hour": 326.286,
+      "detail_path": "/data/vods/U9IMPluClwg.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "VXLJNesCS24",
       "vod_url": "https://www.youtube.com/watch?v=VXLJNesCS24",
@@ -663,19 +676,6 @@
       "chat_total": 1775,
       "comments_per_hour": 298.194,
       "detail_path": "/data/vods/34XdgvmXBxc.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "3qJvTukzhSQ",
-      "vod_url": "https://www.youtube.com/watch?v=3qJvTukzhSQ",
-      "title": "今日こそ！苦手キャラでも深度5へ行けるのか？【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-14T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/3qJvTukzhSQ/maxresdefault.jpg",
-      "duration_sec": 13501,
-      "count": 3,
-      "chat_total": 1792,
-      "comments_per_hour": 477.831,
-      "detail_path": "/data/vods/3qJvTukzhSQ.json",
       "provider": "youtube"
     },
     {
