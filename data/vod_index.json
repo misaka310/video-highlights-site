@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-16T06:41:15+09:00",
-  "next_update_at": "2026-12-16T00:00:00+00:00",
+  "updated_at": "2026-12-19T09:16:52+09:00",
+  "next_update_at": "2026-12-20T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "jlEDG_-OfNM",
+      "vod_url": "https://www.youtube.com/watch?v=jlEDG_-OfNM",
+      "title": "【初見】本物の“オリマー”ってやつを見せつけてやるーー。【ピクミン2】",
+      "published_at": "2026-12-17T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/jlEDG_-OfNM/maxresdefault.jpg",
+      "duration_sec": 17821,
+      "count": 3,
+      "chat_total": 1736,
+      "comments_per_hour": 350.687,
+      "detail_path": "/data/vods/jlEDG_-OfNM.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "oVVIN1fW01U",
       "vod_url": "https://www.youtube.com/watch?v=oVVIN1fW01U",
@@ -611,58 +624,6 @@
       "chat_total": 2395,
       "comments_per_hour": 398.484,
       "detail_path": "/data/vods/4eC0spOKsoo.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "1_dvQK01Ui4",
-      "vod_url": "https://www.youtube.com/watch?v=1_dvQK01Ui4",
-      "title": "【選手権】公募したＴシャツモデルと待機画面アニメ用断末魔の優勝者を決めます！※一部賞品アリ【審査会場】",
-      "published_at": "2026-10-20T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/1_dvQK01Ui4/maxresdefault.jpg",
-      "duration_sec": 7727,
-      "count": 3,
-      "chat_total": 1252,
-      "comments_per_hour": 583.305,
-      "detail_path": "/data/vods/1_dvQK01Ui4.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "f2YEYGsk44s",
-      "vod_url": "https://www.youtube.com/watch?v=f2YEYGsk44s",
-      "title": "【苦手キャラでカンストへ】諦めんな諦めんな諦めんなよ…！！【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-19T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/f2YEYGsk44s/maxresdefault.jpg",
-      "duration_sec": 11471,
-      "count": 3,
-      "chat_total": 1033,
-      "comments_per_hour": 324.191,
-      "detail_path": "/data/vods/f2YEYGsk44s.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "awKDkqUlc7Y",
-      "vod_url": "https://www.youtube.com/watch?v=awKDkqUlc7Y",
-      "title": "【カンストへ】それでも私は世界を愛することを諦めない、打倒暗黒面チャンネル【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-18T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/awKDkqUlc7Y/maxresdefault.jpg",
-      "duration_sec": 32099,
-      "count": 3,
-      "chat_total": 2885,
-      "comments_per_hour": 323.561,
-      "detail_path": "/data/vods/awKDkqUlc7Y.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "1yKzwfvq4uw",
-      "vod_url": "https://www.youtube.com/watch?v=1yKzwfvq4uw",
-      "title": "【SW解説求】ローグライクの対戦レースゲームで銀河一の走り屋となりナタリーポートマンに演じてもらう【スター・ウォーズ：ギャラクティック・レーサー】",
-      "published_at": "2026-10-17T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/1yKzwfvq4uw/maxresdefault.jpg",
-      "duration_sec": 14800,
-      "count": 3,
-      "chat_total": 1423,
-      "comments_per_hour": 346.135,
-      "detail_path": "/data/vods/1yKzwfvq4uw.json",
       "provider": "youtube"
     },
     {
