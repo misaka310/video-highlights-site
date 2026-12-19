@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-19T09:16:52+09:00",
+  "updated_at": "2026-12-20T08:23:50+09:00",
   "next_update_at": "2026-12-20T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "orPvGNOGnns",
+      "vod_url": "https://www.youtube.com/watch?v=orPvGNOGnns",
+      "title": "【ダメギさんイベント】まずはみんなでルール確認！それから予行練習会参加しよう！【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-18T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/orPvGNOGnns/maxresdefault.jpg",
+      "duration_sec": 14192,
+      "count": 3,
+      "chat_total": 1199,
+      "comments_per_hour": 304.143,
+      "detail_path": "/data/vods/orPvGNOGnns.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "jlEDG_-OfNM",
       "vod_url": "https://www.youtube.com/watch?v=jlEDG_-OfNM",
@@ -13,6 +26,19 @@
       "chat_total": 1736,
       "comments_per_hour": 350.687,
       "detail_path": "/data/vods/jlEDG_-OfNM.json",
+      "provider": "youtube"
+    },
+    {
+      "vod_id": "ZOm7WKXkFz8",
+      "vod_url": "https://www.youtube.com/watch?v=ZOm7WKXkFz8",
+      "title": "今日連勝すればカンスト！Wステ変祈祷隠者チャレンジ！【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-16T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/ZOm7WKXkFz8/maxresdefault.jpg",
+      "duration_sec": 17486,
+      "count": 3,
+      "chat_total": 1695,
+      "comments_per_hour": 348.965,
+      "detail_path": "/data/vods/ZOm7WKXkFz8.json",
       "provider": "youtube"
     },
     {
