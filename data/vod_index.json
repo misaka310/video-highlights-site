@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T06:44:29+09:00",
-  "next_update_at": "2026-12-21T00:00:00+00:00",
+  "updated_at": "2026-12-22T06:17:27+09:00",
+  "next_update_at": "2026-12-22T00:00:00+00:00",
   "videos": [
     {
       "vod_id": "QkSvmhLo_B0",
@@ -650,19 +650,6 @@
       "chat_total": 1993,
       "comments_per_hour": 349.105,
       "detail_path": "/data/vods/HTljfqsFTt4.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "9hPNl5o0H8k",
-      "vod_url": "https://www.youtube.com/watch?v=9hPNl5o0H8k",
-      "title": "カンストチャレンジ中に深度4に落ちたところです【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-22T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/9hPNl5o0H8k/maxresdefault.jpg",
-      "duration_sec": 18218,
-      "count": 3,
-      "chat_total": 2014,
-      "comments_per_hour": 397.98,
-      "detail_path": "/data/vods/9hPNl5o0H8k.json",
       "provider": "youtube"
     },
     {
