@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-22T06:17:27+09:00",
-  "next_update_at": "2026-12-22T00:00:00+00:00",
+  "updated_at": "2026-12-23T06:32:05+09:00",
+  "next_update_at": "2026-12-23T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "7Z64NreI95g",
+      "vod_url": "https://www.youtube.com/watch?v=7Z64NreI95g",
+      "title": "ED曲選手権！そしてご褒美学者【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/7Z64NreI95g/maxresdefault.jpg",
+      "duration_sec": 21212,
+      "count": 3,
+      "chat_total": 1755,
+      "comments_per_hour": 297.85,
+      "detail_path": "/data/vods/7Z64NreI95g.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "QkSvmhLo_B0",
       "vod_url": "https://www.youtube.com/watch?v=QkSvmhLo_B0",
@@ -637,19 +650,6 @@
       "chat_total": 3615,
       "comments_per_hour": 412.201,
       "detail_path": "/data/vods/m8hpedF-u5M.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "HTljfqsFTt4",
-      "vod_url": "https://www.youtube.com/watch?v=HTljfqsFTt4",
-      "title": "良い子はすぐ寝ろ、ここからは大人のナイトレインの時間だ【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-23T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/HTljfqsFTt4/maxresdefault.jpg",
-      "duration_sec": 20552,
-      "count": 3,
-      "chat_total": 1993,
-      "comments_per_hour": 349.105,
-      "detail_path": "/data/vods/HTljfqsFTt4.json",
       "provider": "youtube"
     },
     {
