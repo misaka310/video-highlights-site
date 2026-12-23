@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T06:32:05+09:00",
+  "updated_at": "2026-12-24T06:17:15+09:00",
   "channel": "dotitao",
   "channel_url": "https://www.twitch.tv/dotitao",
   "analysis_version": "chat-zscore-v8",
@@ -6474,7 +6474,6 @@
           "start_time": "00:29:00",
           "end_time": "00:30:30",
           "reason": "Chat activity spike around 0h29m0s (z-score=3.77).",
-          "headline": "モニターの裏に雲が落下",
           "tags": [
             "好プレー",
             "ww"
@@ -6491,7 +6490,7 @@
           "start_time": "01:41:40",
           "end_time": "01:42:40",
           "reason": "Chat activity spike around 1h41m40s (z-score=4.36).",
-          "headline": "笑いと顔の露出シーン",
+          "headline": "顔が出てる瞬間の笑い",
           "tags": [
             "ww",
             "あ",
@@ -6509,7 +6508,7 @@
           "start_time": "01:11:00",
           "end_time": "01:12:00",
           "reason": "Chat activity spike around 1h11m0s (z-score=4.36).",
-          "headline": "今フェイントした理由に疑問",
+          "headline": "黄色で人ボックス飛ばしたのにフェイント",
           "tags": [
             "ww",
             "あ",
@@ -6548,7 +6547,7 @@
         ]
       },
       "analysis_version": "chat-zscore-v8",
-      "analyzed_at": "2026-12-23T06:32:05+09:00"
+      "analyzed_at": "2026-12-24T06:17:15+09:00"
     },
     {
       "vod_id": "f2YEYGsk44s",
