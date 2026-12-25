@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25T06:53:05+09:00",
-  "next_update_at": "2026-12-25T00:00:00+00:00",
+  "updated_at": "2026-12-26T06:18:01+09:00",
+  "next_update_at": "2026-12-26T00:00:00+00:00",
   "videos": [
     {
       "vod_id": "oLybNKka-8Q",
@@ -624,19 +624,6 @@
       "chat_total": 1391,
       "comments_per_hour": 322.281,
       "detail_path": "/data/vods/QZiZVexPfEQ.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "XSzLaUdY5so",
-      "vod_url": "https://www.youtube.com/watch?v=XSzLaUdY5so",
-      "title": "マジでもう限界に近いのですがなんか最近ナイトレインが面白すぎてやばい【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-26T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/XSzLaUdY5so/maxresdefault.jpg",
-      "duration_sec": 12157,
-      "count": 3,
-      "chat_total": 1304,
-      "comments_per_hour": 386.148,
-      "detail_path": "/data/vods/XSzLaUdY5so.json",
       "provider": "youtube"
     },
     {
