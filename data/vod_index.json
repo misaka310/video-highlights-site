@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T06:18:01+09:00",
-  "next_update_at": "2026-12-26T00:00:00+00:00",
+  "updated_at": "2026-12-27T07:20:15+09:00",
+  "next_update_at": "2026-12-27T00:00:00+00:00",
   "videos": [
     {
       "vod_id": "oLybNKka-8Q",
@@ -611,19 +611,6 @@
       "chat_total": 1548,
       "comments_per_hour": 473.073,
       "detail_path": "/data/vods/DKdhvsIGYaA.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "QZiZVexPfEQ",
-      "vod_url": "https://www.youtube.com/watch?v=QZiZVexPfEQ",
-      "title": "そのうち国が禁止しかねないほどに中毒性が高いこの作品【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-27T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/QZiZVexPfEQ/maxresdefault.jpg",
-      "duration_sec": 15538,
-      "count": 3,
-      "chat_total": 1391,
-      "comments_per_hour": 322.281,
-      "detail_path": "/data/vods/QZiZVexPfEQ.json",
       "provider": "youtube"
     },
     {
