@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-27T07:20:15+09:00",
-  "next_update_at": "2026-12-27T00:00:00+00:00",
+  "updated_at": "2026-12-28T07:25:20+09:00",
+  "next_update_at": "2026-12-28T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "HqpV6tGqNIs",
+      "vod_url": "https://www.youtube.com/watch?v=HqpV6tGqNIs",
+      "title": "【年末振り返り】ドチタオって何者？この一年何してたの？来年は？調べてみた【一年ありがとう雑談】",
+      "published_at": "2026-12-27T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/HqpV6tGqNIs/maxresdefault.jpg",
+      "duration_sec": 8018,
+      "count": 3,
+      "chat_total": 773,
+      "comments_per_hour": 347.069,
+      "detail_path": "/data/vods/HqpV6tGqNIs.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "oLybNKka-8Q",
       "vod_url": "https://www.youtube.com/watch?v=oLybNKka-8Q",
@@ -598,19 +611,6 @@
       "chat_total": 1601,
       "comments_per_hour": 781.081,
       "detail_path": "/data/vods/u3d4zjhhE10.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "DKdhvsIGYaA",
-      "vod_url": "https://www.youtube.com/watch?v=DKdhvsIGYaA",
-      "title": "【侵入歓迎】Switch2とかいうどこでもエルデンが出来る神ハードのおかげでどこでも道場が開けます【エルデンリング/ELDEN RING Tarnished Edition】",
-      "published_at": "2026-10-28T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/DKdhvsIGYaA/maxresdefault.jpg",
-      "duration_sec": 11780,
-      "count": 3,
-      "chat_total": 1548,
-      "comments_per_hour": 473.073,
-      "detail_path": "/data/vods/DKdhvsIGYaA.json",
       "provider": "youtube"
     },
     {
