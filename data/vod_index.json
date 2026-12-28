@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T07:25:20+09:00",
-  "next_update_at": "2026-12-28T00:00:00+00:00",
+  "updated_at": "2026-12-29T07:18:01+09:00",
+  "next_update_at": "2026-12-29T00:00:00+00:00",
   "videos": [
     {
       "vod_id": "HqpV6tGqNIs",
@@ -598,19 +598,6 @@
       "chat_total": 3659,
       "comments_per_hour": 357.121,
       "detail_path": "/data/vods/zKON8HCvu_I.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "u3d4zjhhE10",
-      "vod_url": "https://www.youtube.com/watch?v=u3d4zjhhE10",
-      "title": "【緊急】ダスクブラッド続報アリ！延期決定について【The Duskbloods/ダスブラ/Switch2】",
-      "published_at": "2026-10-29T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/u3d4zjhhE10/maxresdefault.jpg",
-      "duration_sec": 7379,
-      "count": 3,
-      "chat_total": 1601,
-      "comments_per_hour": 781.081,
-      "detail_path": "/data/vods/u3d4zjhhE10.json",
       "provider": "youtube"
     },
     {
