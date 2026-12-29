@@ -1,7 +1,33 @@
 {
-  "updated_at": "2026-12-29T07:18:01+09:00",
-  "next_update_at": "2026-12-29T00:00:00+00:00",
+  "updated_at": "2026-12-30T07:20:58+09:00",
+  "next_update_at": "2026-12-30T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "HcpGO-yCdKI",
+      "vod_url": "https://www.youtube.com/watch?v=HcpGO-yCdKI",
+      "title": "【年末企画】ナイトレインに出てきたダクソボス全員にお礼参りするチャレンジ【DARK SOULS】",
+      "published_at": "2026-12-29T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/HcpGO-yCdKI/maxresdefault.jpg",
+      "duration_sec": 14535,
+      "count": 3,
+      "chat_total": 1926,
+      "comments_per_hour": 477.028,
+      "detail_path": "/data/vods/HcpGO-yCdKI.json",
+      "provider": "youtube"
+    },
+    {
+      "vod_id": "tzA8Zw6_5q8",
+      "vod_url": "https://www.youtube.com/watch?v=tzA8Zw6_5q8",
+      "title": "【明日の告知有】年末であろうがなかろうがナイトレインする【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-29T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/tzA8Zw6_5q8/maxresdefault.jpg",
+      "duration_sec": 21771,
+      "count": 3,
+      "chat_total": 2040,
+      "comments_per_hour": 337.329,
+      "detail_path": "/data/vods/tzA8Zw6_5q8.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "HqpV6tGqNIs",
       "vod_url": "https://www.youtube.com/watch?v=HqpV6tGqNIs",
@@ -13,6 +39,19 @@
       "chat_total": 773,
       "comments_per_hour": 347.069,
       "detail_path": "/data/vods/HqpV6tGqNIs.json",
+      "provider": "youtube"
+    },
+    {
+      "vod_id": "0pN6OqLJJxw",
+      "vod_url": "https://www.youtube.com/watch?v=0pN6OqLJJxw",
+      "title": "【耐久】1000万マークあれば最高の遺物が引ける説【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-26T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/0pN6OqLJJxw/maxresdefault.jpg",
+      "duration_sec": 43152,
+      "count": 3,
+      "chat_total": 4819,
+      "comments_per_hour": 402.03,
+      "detail_path": "/data/vods/0pN6OqLJJxw.json",
       "provider": "youtube"
     },
     {
