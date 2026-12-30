@@ -1,7 +1,33 @@
 {
-  "updated_at": "2026-12-30T07:20:58+09:00",
-  "next_update_at": "2026-12-30T00:00:00+00:00",
+  "updated_at": "2026-12-31T06:37:56+09:00",
+  "next_update_at": "2026-12-31T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "0POdr48_OV4",
+      "vod_url": "https://www.youtube.com/watch?v=0POdr48_OV4",
+      "title": "【年末企画】ナイトレインに出てきたダクソボス全員にお礼参りするチャレンジ【DARK SOULS】",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/0POdr48_OV4/maxresdefault.jpg",
+      "duration_sec": 20874,
+      "count": 3,
+      "chat_total": 1703,
+      "comments_per_hour": 293.705,
+      "detail_path": "/data/vods/0POdr48_OV4.json",
+      "provider": "youtube"
+    },
+    {
+      "vod_id": "BTVt-w8Bxc0",
+      "vod_url": "https://www.youtube.com/watch?v=BTVt-w8Bxc0",
+      "title": "【前代未聞のコラボ】ナイトレインを“うさぎ”と一緒にプレイする！？ ゲスト：わたまろさん＆ 戸部マミヤさん【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/BTVt-w8Bxc0/maxresdefault.jpg",
+      "duration_sec": 5779,
+      "count": 3,
+      "chat_total": 527,
+      "comments_per_hour": 328.292,
+      "detail_path": "/data/vods/BTVt-w8Bxc0.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "HcpGO-yCdKI",
       "vod_url": "https://www.youtube.com/watch?v=HcpGO-yCdKI",
@@ -624,19 +650,6 @@
       "chat_total": 2033,
       "comments_per_hour": 475.896,
       "detail_path": "/data/vods/wBie2_htUGo.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "zKON8HCvu_I",
-      "vod_url": "https://www.youtube.com/watch?v=zKON8HCvu_I",
-      "title": "苦手キャラでカンストを目指すチャレンジ←かなり沼ってます【ナイトレイン/ELDEN RING NIGHTREIGN】",
-      "published_at": "2026-10-31T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/zKON8HCvu_I/maxresdefault.jpg",
-      "duration_sec": 36885,
-      "count": 3,
-      "chat_total": 3659,
-      "comments_per_hour": 357.121,
-      "detail_path": "/data/vods/zKON8HCvu_I.json",
       "provider": "youtube"
     },
     {
