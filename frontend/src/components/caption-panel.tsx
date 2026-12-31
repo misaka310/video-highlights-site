@@ -27,7 +27,7 @@ export function CaptionPanel({ window }: CaptionPanelProps) {
   return (
     <section className="caption-panel" aria-label="文字起こし">
       <div className="caption-head">
-        <strong>文字起こし</strong>
+        <strong className="panel-title">文字起こし</strong>
         <span>YouTube字幕</span>
       </div>
       <div className="caption-lines">

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ドチタオ ｜ ゲーム配信と動画の紹介</title>
+<meta name="description" content="フロム・ソフトウェアのゲームを配信している、ドチタオの紹介。「どちらかが倒れるまでやろうよ」の略です。">
+<meta name="theme-color" content="#ebe7e6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ドチタオ">
+<meta property="og:description" content="「どちらかが倒れるまでやろうよ」の略です。">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preload" href="assets/fonts/mincho.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div style="position:relative;z-index:100;padding:8px clamp(16px,5vw,64px);background:#29272a;color:#fff;font:14px/1.5 sans-serif;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><a style="color:inherit" href="/?view=fan">← どちたおMoments</a><span>非公式ファン作品｜本人・公式運営とは関係ありません</span></div>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="assets/img/float.webp" width="402" height="583" alt="夕暮れの湖で、浮き輪に座って浮かんでいる蛇女ちゃん" fetchpriority="high">
+  <canvas class="hero-lake" aria-hidden="true" tabindex="-1"></canvas>
+  <nav class="nav" aria-label="ページ内">
+    <a class="brand" href="https://www.youtube.com/@dotitube" aria-label="ドチタオのYouTubeチャンネル">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 33C16 37 33 34 33 27C33 17 8 26 8 16C8 10 16 8 21 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M18 8Q23 -1 32 9Q23 16 18 8M24 7a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0"/><path d="M31 9h4l3 -2m-3 2 3 2M3 28q8 -4 23 0" stroke="currentColor" stroke-width="1.5"/></svg>DOTITAO
+    </a>
+    <a href="#play">遊び方</a>
+    <a href="#night">ある夜</a>
+    <a href="#qa">一問一答</a>
+    <a href="#words">文字たち</a>
+    <a href="#videos">動画</a>
+    <a href="#watch">配信を見る</a>
+  </nav>
+  <div class="hero-name">
+    <h1>ドチタオ</h1>
+    <p>どちらかが倒れるまでやろうよ。</p>
+    <div class="actions">
+      <a href="https://www.youtube.com/@dotitube"><svg width="21" height="16" viewBox="0 0 21 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 3Q1.4 1 4 1Q10 0 17 1Q20 1 20 4Q21 8 20 12Q20 15 17 15Q10 16 4 15Q1 15 1 12Q0 8 1 3M8.5 5V11L14 8Z"/></svg>YouTubeで見る</a>
+      <a href="#videos">おすすめ動画 <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <ul class="lake-items" aria-label="湖に浮かんでいるもの">
+    <li><button type="button">蛇女ちゃんをつつく</button></li>
+    <li><button type="button">当店のポテト</button></li>
+    <li><button type="button">かぼちゃ銀行</button></li>
+    <li><button type="button">魔界のコンビニ</button></li>
+    <li><button type="button">赤ちゃんのテディベア</button></li>
+    <li><button type="button">毒バウム</button></li>
+    <li><button type="button">3本の矢</button></li>
+    <li><button type="button">キャロットケーキ</button></li>
+    <li><button type="button">飛行機タクシー</button></li>
+  </ul>
+  <div class="sunk" aria-hidden="true"></div>
+  <p class="score"></p>
+  <p class="say" role="status"></p>
+  <button class="duel-start" type="button">どちらかが倒れるまでやる</button>
+  <div class="duel" hidden>
+    <div class="d-boss"><p>蛇女ちゃん</p><b><i></i></b><p class="d-move"></p></div>
+    <div class="d-you"><b class="d-hp"><i></i></b><b class="d-st"><i></i></b><p class="d-tea">緑茶 3</p></div>
+    <p class="d-help"><span>移動 WASD　転がる Space　なぐる J　弾く K　緑茶 L</span></p>
+    <div class="d-top"><button class="d-sound" type="button" aria-pressed="false">音を出す</button><button class="d-quit" type="button">やめる</button></div>
+    <div class="d-stick" aria-hidden="true"><i></i></div>
+    <div class="d-pad"><button type="button" data-act="tea">緑茶</button><button type="button" data-act="parry">弾く</button><button type="button" data-act="roll">転がる</button><button type="button" data-act="hit">なぐる</button></div>
+    <div class="d-end" role="dialog" aria-label="勝敗" hidden><h2></h2><p class="d-hint"></p><p class="d-count"></p><div><button class="d-again" type="button">もう一回</button><button class="d-quit" type="button">湖に戻る</button></div></div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="intro" aria-labelledby="intro-h">
+  <div class="intro-text">
+    <h2 id="intro-h">「私VTuberじゃないよ。<br>自分の描いた絵を、右下で動かしている」</h2>
+    <p>主にフロム・ソフトウェアのゲームを配信している人。5年あまりで、その数は1,200本近い。</p>
+    <p>長くアイドルオタクだった。それが終わって、何の趣味もなくなった時期を救ってくれたのが、フロムのゲームだったという。はじめて遊んだアクションゲームがダークソウルで、そのまま今も続いている。</p>
+    <p>右下にいるのは蛇女ちゃん。飼っている蛇が擬人化して、友だちになってくれた。しっぽが生えているのは蛇女ちゃんのほうで、本人には生えていない。</p>
+    <p class="src">本人の発言：<a href="https://www.youtube.com/watch?v=qM6cK4oRsks&amp;t=13300s">VTuberではない</a>、<a href="https://www.youtube.com/watch?v=psNNW7U95wg&amp;t=25055s">フロムに救われた話</a>、<a href="https://www.youtube.com/watch?v=7WOvIrLpD9E&amp;t=4182s">しっぽの有無</a></p>
+  </div>
+  <img class="hebionna" src="assets/img/hebionna.webp" width="560" height="459" alt="蛇女ちゃん。赤いボブヘアで、緑の蛇のしっぽがある" loading="lazy">
+</section>
+
+<section class="play" id="play" aria-labelledby="play-h">
+  <h2 id="play-h">だいたい、遠回りをしている。</h2>
+  <blockquote class="tate">
+    <p>ロマンを求めろ。<br>非効率を楽しめ。</p>
+    <cite><a href="https://www.youtube.com/watch?v=ZqCVEiv-zSc&amp;t=7755s">配信を開く</a></cite>
+  </blockquote>
+  <div class="tales">
+    <article>
+      <h3>草を刈って、1時間半</h3>
+      <p>はじめての『時のオカリナ』。10分ほどで着く最初のダンジョンまで、1時間半かかった。森じゅうの草と石と看板に、ぜんぶ触っていたから。</p>
+    </article>
+    <article>
+      <h3>正面から、309敗</h3>
+      <p>『エルデンリング』のツリーガード2体。1体ずつおびき出す手もあるのに、同時に戦い続けた。<a href="https://www.youtube.com/shorts/8_uX9UNiNMo">310回目で勝って、過呼吸になっている</a>。音量に注意。</p>
+    </article>
+    <article>
+      <h3>名誉のために、388時間</h3>
+      <p>『SEKIRO』でいちばん長いボスラッシュを、いちばん難しい設定で。もらえるのは名誉だけ。初見から388時間でやり遂げた。</p>
+    </article>
+  </div>
+  <p class="aside">でも、人に同じことは求めない。<br>「人には人の、楽しむ段階ってもんがあるんだからさ」<a href="https://www.youtube.com/watch?v=F4LrkVJNEyE&amp;t=11194s">配信を開く</a></p>
+</section>
+
+<section class="night" id="night" aria-labelledby="night-h">
+  <h2 id="night-h">ある夜の配信</h2>
+  <ol>
+    <li><h3>はじまり</h3><p>「こんどち、やってないです」。軟派なあいさつを断るところから始まる。なのに「おこん」には、なぜか素直に返事をする。</p></li>
+    <li><h3>しばらくして</h3><p>「あのさぁ」と低い声がして、コメント欄が身構える。たいてい、ただの雑談。</p></li>
+    <li><h3>途中</h3><p>お手洗いに立つ。何分かかっても、本人の体感では32秒。</p></li>
+    <li><h3>23時ごろ</h3><p>何を見ても笑うようになる。視聴者はこれを「23時のゲラ」と呼ぶ。</p></li>
+    <li><h3>終わりぎわ</h3><p>占いのコーナー。明日いちばん運がいいのは、だいたい、いて座か蟹座。</p></li>
+    <li><h3>最後に</h3><p>バイバイじゃんけん。手を出さないまま、配信が切れることもある。</p>
+      <div class="janken" hidden>
+        <div class="hands"><button type="button">グー</button><button type="button">チョキ</button><button type="button">パー</button></div>
+        <p class="result" role="status">じゃんけん、</p>
+      </div></li>
+    <li><h3>そのあと</h3><p>「今日もコメント欄とけんかしちゃった」と枕をぬらす。そばがらの枕なので、朝には蕎麦になっているらしい。</p></li>
+  </ol>
+</section>
+
+<section class="qa" id="qa" aria-labelledby="qa-h">
+  <h2 id="qa-h">一問一答</h2>
+  <dl>
+    <div><dt>好きな色</dt><dd><a href="https://www.youtube.com/watch?v=kYvIW7y2oow&amp;t=12717s">ピンク</a><span>子どもの頃は恥ずかしくて、黒か紫と答えていた。いまは身の周りが全部ピンク。</span></dd></div>
+    <div><dt>好きな食べもの</dt><dd><a href="https://www.youtube.com/watch?v=pIjBzUM55qE&amp;t=30160s">小籠包</a><span>好きな食べものランキングで、トップ5に入る。</span></dd></div>
+    <div><dt>飲みもの</dt><dd><a href="https://www.youtube.com/watch?v=fdPbMNaGSNo&amp;t=624s">濃い緑茶</a><span>高い紅茶を買い集めていたが、落ち着いた。</span></dd></div>
+    <div><dt>得意なこと</dt><dd><a href="https://www.youtube.com/watch?v=WGTrmrSvZH0&amp;t=2332s">12時間寝る</a><span>15時間も余裕。</span></dd></div>
+    <div><dt>苦手なもの</dt><dd><a href="https://www.youtube.com/watch?v=g6HZqBheU_E&amp;t=6573s">ホラー</a><span>昔から、本当にだめ。</span></dd></div>
+    <div><dt>ファンの呼び名</dt><dd><a href="https://www.youtube.com/watch?v=lmKNkjTSiqE&amp;t=8390s">作りません</a><span>「意識しちゃうんで。嫌なんで」</span></dd></div>
+  </dl>
+</section>
+
+<section class="moji" id="words" aria-labelledby="words-h">
+  <div class="moji-head">
+    <h2 id="words-h">文字たち</h2>
+    <p>コメントは読み上げの音声で聞いている。だから視聴者のことは、文字がそのまま、くねくね歩いている姿で想像しているという。ここにいるのは、配信でよく飛び交う文字たち。</p>
+  </div>
+  <dl>
+    <div><dt>赤ちゃんのテディベア</dt><dd>コメントで長い説明をされたときのお願い。赤ちゃんのテディベアに教えるつもりで、短く、やさしく。</dd></div>
+    <div><dt>ギーギー</dt><dd>ミスをするたび、コメント欄が沸き立つ音。遠慮なく言い合えるのが理想らしい。</dd></div>
+    <div><dt>うゆ</dt><dd>話を聞き流したいときに、みんなで連投する言葉。意味はない。やめてほしいと言われているが、聞き入れられたことはない。</dd></div>
+    <div><dt>かぼちゃ銀行</dt><dd>かぼちゃ頭のボスに負けて、落としたルーンを拾いに行って、また負ける。地面に貯金が増えていく。</dd></div>
+    <div><dt>あたしのこと好きすぎる理論</dt><dd>諭されているうちに「そんなに関心を持ってくれるなんて」と、ぜんぶ喜びに変わる無敵の状態。</dd></div>
+    <div><dt>草刈り</dt><dd>『時のオカリナ』の森で、草と石と看板のすべてに触ること。旅立つまでに1時間半。</dd></div>
+    <div><dt>巨人か！</dt><dd>よく寝る視聴者に入れたツッコミ。受けなかったので、意地になって使い続けている。</dd></div>
+    <div><dt>東西南北</dt><dd>いらないと思っているもの。右左上下でいい。</dd></div>
+    <div><dt>当店のポテト</dt><dd>遅刻とドタキャンへの抗議を、熱意への感謝で受けとめたことから。以来、ポテトは配信のこと。</dd></div>
+    <div><dt>つん</dt><dd>大きな剣で、小さく突く。調子がいいと「つんつこつん」になる。</dd></div>
+    <div><dt>魔界のコンビニ</dt><dd>天井が低く、昼でも暗い、気の流れが悪いコンビニ。近所に2軒ある。</dd></div>
+    <div><dt>毒バウム</dt><dd>3回倒れたときに出る、紫色の輪。バームクーヘンに似ている。</dd></div>
+    <div><dt>いいところ見つけ屋さん</dt><dd>ある視聴者の評。どんな作品からも、好きになれるところを見つけてくる。</dd></div>
+    <div><dt>ちっちゃな勲章</dt><dd>たどり着いた人の努力は、他人がどうであっても値打ちが変わらない。だから胸を張っていい、という話。</dd></div>
+    <div><dt>キャロットケーキ事件</dt><dd>誕生日にケーキがあると聞いて走って帰ったら、体にやさしいにんじんのケーキだった。子どもの頃の話。</dd></div>
+    <div><dt>飛行機タクシー</dt><dd>夢で乗った、空を飛ぶタクシー。墜落した。視聴者との我慢比べで、この話を10回ほど繰り返した。</dd></div>
+    <div><dt>宝物コメント</dt><dd>「配信を見てフロムのゲームを始めた」「あきらめずに倒せた」という報告。一生の宝物。</dd></div>
+    <div><dt>ラストダンス</dt><dd>最後のひとりになって戦うこと。フロムの戦いは踊りに似ているから、こう呼びたいらしい。</dd></div>
+    <div><dt>3本の矢</dt><dd>3本もあるんだから、1本くらい折れてもいいか、という油断。</dd></div>
+    <div><dt>いただくわ</dt><dd>ものを拾ったときの口ぐせ。「メルシィ」のこともある。</dd></div>
+  </dl>
+  <p class="src">視聴者のヒトリさんがまとめた<a href="https://note.com/hitori_hebigirl/n/n9819b0537ebd">配信用語のnote</a>をもとに、短く書き直したもの。元の記事には、この何倍もある。</p>
+</section>
+
+<section class="history" id="history" aria-labelledby="history-h">
+  <h2 id="history-h">来歴</h2>
+  <div>
+    <p class="route"><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rM4BsewXym2dxinTRJc_s5k">DARK SOULS</a><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rM4BsewXym2dxinTRJc_s5k">DARK SOULS II</a><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rOX-VkcsH6cDTWMK3pF0J27">Bloodborne</a><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rM4BsewXym2dxinTRJc_s5k">DARK SOULS III</a><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rPi-iFH4EeDqWxhwgVIDBG3">SEKIRO</a><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rPBFPi9dNFAC5PKfXLCARUi">ELDEN RING</a><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rNy6vps3h9n4-f_9RJpoN5h">苦難厄憑 死闘踏破</a><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rOI01vDLaEMvxryU4Jh_169">ARMORED CORE 4</a><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rOI01vDLaEMvxryU4Jh_169">for Answer</a><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rP_SmCiYLTYjzMLILZ61RgJ">Demon’s Souls</a><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rPL3lGrDOo52DobBkR0zJv8">ARMORED CORE VI</a><span>ELDEN RING DLC</span><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rMOmuhkyuEoaXcfYf7vEG35">デラシネ</a><span>METAL WOLF CHAOS</span><a href="https://www.youtube.com/playlist?list=PLOUB2sKlK6rP2vDapPQVl8AT33bYd1tQq">NIGHTREIGN</a></p>
+    <p>遊んだ順。下線のある作品は再生リストがある。このあとは『The Duskbloods』、ダブルデモンズチャレンジ、残りのアーマード・コアの予定。</p>
+  </div>
+</section>
+
+<section class="videos" id="videos" aria-labelledby="videos-h">
+  <h2 id="videos-h">はじめて見るなら</h2>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=43kieqNM30k"><img src="assets/img/v-43kieqNM30k.webp" width="1280" height="720" alt="" loading="lazy"><h3>へりくつで言い返す</h3><p>「武器変えろ」と言われて、変えない理由をものすごい早口で説明する。<time>7:22</time></p></a></li>
+    <li><a href="https://www.youtube.com/watch?v=sJHsyK8pFuU"><img src="assets/img/v-sJHsyK8pFuU.webp" width="1280" height="720" alt="" loading="lazy"><h3>下手な人だけを集める</h3><p>本当に下手な視聴者だけを募って、ナイトレインに行く。<time>31:34</time></p></a></li>
+    <li><a href="https://www.youtube.com/watch?v=EXgSa8jPYyw"><img src="assets/img/v-EXgSa8jPYyw.webp" width="1280" height="720" alt="" loading="lazy"><h3>2000時間で、<span style="display:inline-block">たどり着く</span></h3><p>いちばん面白いという「学者」を使い続けて、はじめてレートの上限に届いた日。<time>13:34</time></p></a></li>
+    <li><a href="https://www.youtube.com/watch?v=JQRPozYv5t0"><img src="assets/img/v-JQRPozYv5t0.webp" width="1280" height="720" alt="" loading="lazy"><h3>学者は何をしているのか</h3><p>ひとりだけ忙しそうなおじさんの行動を、ひとつずつ解説する。<time>16:01</time></p></a></li>
+  </ul>
+</section>
+
+<section class="watch" id="watch" aria-labelledby="watch-h">
+  <blockquote>
+    <p>「今日のそよ風が気持ちいいな、<br>って幸せになっちゃう」</p>
+    <cite><a href="https://www.youtube.com/watch?v=QNR21yiU-70&amp;t=838s">配信を開く</a></cite>
+  </blockquote>
+  <div class="links">
+    <h2 id="watch-h">配信を見る</h2>
+    <ul>
+      <li><a href="https://www.twitch.tv/dotitao">Twitch</a><span>生配信。メインはこちら</span></li>
+      <li><a href="https://www.youtube.com/@dotitube">YouTube</a><span>同時配信と、切り抜き、過去の配信</span></li>
+      <li><a href="https://x.com/DOTITA_DOTITA">X</a><span>配信のお知らせ</span></li>
+      <li><a href="https://dotitao.booth.pm/">BOOTH</a><span>グッズ</span></li>
+      <li><a href="/?view=fan">dotitao moments</a><span>盛り上がった場面だけ見られる、視聴者のサイト</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>公開情報と配信での発言をもとにした、非公式の紹介です。発言は読みやすいよう表記を整えています。画像・動画・作品名の権利は各権利者にあります。</p>
+</footer>
+<script src="assets/lake.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

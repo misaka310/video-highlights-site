@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
-import { Empty, LayerCard } from "@cloudflare/kumo";
+import { Empty } from "@cloudflare/kumo";
 import { ActivityMap } from "./components/activity-map.js";
 import { CaptionPanel } from "./components/caption-panel.js";
 import { ProducedVideosView } from "./components/produced-videos-view.js";
@@ -14,13 +14,13 @@ import { createActivityGeometry, createActivityOverlay } from "./lib/activity-ge
 import { extractAnoneStatements, extractAnosaStatements, resolveCaptionWindow, type AnosaStatement, type CaptionData } from "./lib/captions.js";
 import { createVodSwitchPlaybackOptions } from "./player/playback-request.js";
 import { findProducedVideo } from "./lib/produced-videos.js";
-import { getVodProvider, pageUrl, parsePageSearch, resolveDurationSec } from "./lib/vod-data.js";
+import { getVodProvider, pageUrl, parsePageSearch, resolveDurationSec, normalizeAssetPath } from "./lib/vod-data.js";
 import { TwitchPlayer, type TwitchPlayerHandle } from "./twitch-player";
 
-function parseViewSearch(search: string): { view: "highlights" | "videos"; videoId: string } {
+function parseViewSearch(search: string): { view: "highlights" | "videos" | "fan"; videoId: string } {
   const params = new URLSearchParams(search);
   const videoId = params.get("video") || "";
-  const view = params.get("view") === "videos" || videoId ? "videos" : "highlights";
+  const view = params.get("view") === "fan" ? "fan" : params.get("view") === "videos" || videoId ? "videos" : "highlights";
   return { view, videoId };
 }
 
@@ -29,7 +29,7 @@ export default function App() {
   const initialView = parseViewSearch(location.search);
   const { data, error } = useVodPage(page);
   const { videos: producedVideos } = useProducedVideos();
-  const [view, setView] = useState<"highlights" | "videos">(initialView.view);
+  const [view, setView] = useState<"highlights" | "videos" | "fan">(initialView.view);
   const [activeProducedVideoId, setActiveProducedVideoId] = useState(initialView.videoId);
   const playerRef = useRef<TwitchPlayerHandle>(null);
   const [activeVodId, setActiveVodId] = useState("");
@@ -38,6 +38,7 @@ export default function App() {
   const [playerState, setPlayerState] = useState("待機中");
   const [captions, setCaptions] = useState<CaptionData | null>(null);
   const compactActivityMap = useMediaQuery("(max-width: 600px)");
+  const [mobilePlaybackStarted, setMobilePlaybackStarted] = useState(false);
 
   useSiteMetadata(data?.siteConfig);
 
@@ -88,6 +89,7 @@ export default function App() {
     const firstVod = data?.vods[0];
     const firstSegment = firstVod?.items?.[0];
     if (!firstVod || !playerRef.current) return;
+    if (matchMedia("(max-width: 600px)").matches) { setMobilePlaybackStarted(false); return; }
     playerRef.current.requestPlayback(firstVod.vod_id, Number(firstSegment?.start_sec || 0), {
       autoplay: false,
       muted: true,
@@ -160,6 +162,15 @@ export default function App() {
     setView("highlights");
   }
 
+  function showFan() {
+    const url = new URL(location.href);
+    url.searchParams.set("view", "fan");
+    url.searchParams.delete("video");
+    history.replaceState({}, "", url.toString());
+    playerRef.current?.pause();
+    setView("fan");
+  }
+
   function selectProducedVideo(videoId: string) {
     setActiveProducedVideoId(videoId);
     updateProducedVideoParam(videoId);
@@ -167,12 +178,13 @@ export default function App() {
 
   const watchingVideos = view === "videos" && producedVideos.length > 0;
   const activeProducedVideo = watchingVideos ? findProducedVideo(producedVideos, activeProducedVideoId) || producedVideos[0] : null;
-  const previousViewRef = useRef<"highlights" | "videos">(view);
+  const previousViewRef = useRef<"highlights" | "videos" | "fan">(view);
 
   useEffect(() => {
     const previousView = previousViewRef.current;
     previousViewRef.current = view;
     if (previousView === view || view !== "highlights" || !activeVod) return;
+    if (matchMedia("(max-width: 600px)").matches) { setMobilePlaybackStarted(false); return; }
     // 一覧から戻るとVODプレイヤーは作り直されるため、直前のVODと位置を復元する。
     playerRef.current?.requestPlayback(activeVod.vod_id, Number(activeSegment?.start_sec ?? positionSec) || 0, {
       autoplay: false,
@@ -183,6 +195,13 @@ export default function App() {
   }, [activeSegment?.start_sec, activeVod, positionSec, view]);
 
   function requestUserPlayback(vodId: string, startSec: number, provider = getVodProvider(activeVod)) {
+    if (matchMedia("(max-width: 600px)").matches) {
+      setMobilePlaybackStarted(true);
+      const player = document.getElementById("player-frame");
+      if (player && player.getBoundingClientRect().top < 0) {
+        player.scrollIntoView({ block: "start", behavior: "auto" });
+      }
+    }
     const safeStartSec = Math.max(0, Math.floor(Number(startSec) || 0));
     setPositionSec(safeStartSec);
     playerRef.current?.requestPlayback(vodId, safeStartSec, {
@@ -200,6 +219,11 @@ export default function App() {
     setActiveVodId(vodId);
     setActiveSegmentId(first?.id || "");
     setPositionSec(Math.max(0, Math.floor(startSec)));
+    if (matchMedia("(max-width: 600px)").matches) {
+      playerRef.current?.pause();
+      setMobilePlaybackStarted(false);
+      return;
+    }
     playerRef.current?.requestPlayback(vodId, startSec, createVodSwitchPlaybackOptions(getVodProvider(vod)));
   }
 
@@ -256,16 +280,25 @@ export default function App() {
         updatedAt={data.updatedAt}
         nextUpdateAt={data.nextUpdateAt}
         feedbackUrl={data.siteConfig.site?.feedback_url || ""}
-        nav={
-          watchingVideos
-            ? { icon: "back", label: "配信の見どころ", onClick: showHighlights }
-            : producedVideos.length
-              ? { icon: "play", label: "紹介動画", count: producedVideos.length, onClick: showProducedVideos }
-              : undefined
-        }
+        viewSwitch={{
+          active: view,
+          videoCount: producedVideos.length,
+          onShowHighlights: () => { if (view !== "highlights") showHighlights(); },
+          onShowVideos: () => { if (!watchingVideos) showProducedVideos(); },
+          onShowFan: showFan,
+        }}
       />
 
-      {watchingVideos && activeProducedVideo ? (
+      {view === "fan" ? (
+        <main className="fan-view" aria-label="ファン作品">
+          <div className="fan-heading"><div><span className="fan-kicker">FAN PROJECTS</span><h2>ファン作品</h2><p>ドチタオをきっかけに制作した、紹介サイトとホラーゲーム。</p></div><span className="fan-label">非公式ファン作品</span></div>
+          <p className="fan-notice">どちらもファンによる非公式作品です。本人・公式運営とは関係ありません。</p>
+          <div className="fan-grid">
+            <article className="fan-card"><a className="fan-image" href="/fan/intro/index.html"><img src="/fan/intro-preview-current.jpg" alt="ドチタオ紹介サイトの湖の風景" /></a><div className="fan-copy"><span className="fan-type">紹介サイト</span><h3>ドチタオ</h3><p>配信・動画、言葉やエピソードを紹介するファンサイト。</p><a className="fan-go" href="/fan/intro/index.html">紹介サイトを見る <span aria-hidden="true">↗</span></a></div></article>
+            <article className="fan-card"><a className="fan-image" href="/fan/nukegara/index.html"><img src="/fan/nukegara-preview.png" alt="脱け殻のタイトル画面" /></a><div className="fan-copy"><span className="fan-type horror">3Dホラーゲーム</span><h3>脱け殻</h3><p>夜の爬蟲館を探索する、非公式のフィクション作品。</p><p className="fan-warning">⚠ 音・強い暗転・顔の接近あり</p><a className="fan-go" href="/fan/nukegara/index.html">ゲームを開く <span aria-hidden="true">↗</span></a></div></article>
+          </div>
+        </main>
+      ) : watchingVideos && activeProducedVideo ? (
         <ProducedVideosView
           videos={producedVideos}
           activeVideo={activeProducedVideo}
@@ -274,14 +307,20 @@ export default function App() {
       ) : (
         <main className="content-grid">
           <section className="player-column" aria-label="再生エリア">
-            <LayerCard>
-              <LayerCard.Primary>
-                <div className="playback-surface">
+            <div className="playback-surface">
                   <TwitchPlayer
                     ref={playerRef}
                     onPositionChange={setPositionSec}
                     onStatusChange={(label) => setPlayerState(label)}
                   />
+                  {compactActivityMap && !mobilePlaybackStarted ? (
+                    <button className="mobile-video-start" type="button" aria-label="見どころから再生"
+                      onClick={() => requestUserPlayback(activeVod.vod_id, Number(activeSegment?.start_sec ?? positionSec), getVodProvider(activeVod))}>
+                      {activeSegment?.screenshot_url || activeVod.thumbnail_url ? <img src={normalizeAssetPath(activeSegment?.screenshot_url || activeVod.thumbnail_url)} alt="" /> : null}
+                      <span className="mobile-video-start-icon" aria-hidden="true">▶</span>
+                      <span className="mobile-video-start-label">見どころから再生</span>
+                    </button>
+                  ) : null}
                   <div className={captions ? "playback-assist-panel" : "playback-assist-panel playback-assist-panel--map-only"}>
                     <ActivityMap
                       geometry={activityGeometry}
@@ -292,9 +331,7 @@ export default function App() {
                     />
                     {captions ? <CaptionPanel window={captionWindow} /> : null}
                   </div>
-                </div>
-              </LayerCard.Primary>
-            </LayerCard>
+            </div>
           </section>
 
           <VodRail

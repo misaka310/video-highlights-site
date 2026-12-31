@@ -22,11 +22,11 @@ export function ActivityMap({ geometry, overlay, positionSec, onSeek, onRewind }
     <div className="activity-card">
       <div className="activity-head">
         <div className="activity-title-row">
-          <span className="eyebrow">盛り上がりマップ</span>
+          <span className="panel-title">盛り上がりマップ</span>
           <span className="activity-help">クリックで移動</span>
         </div>
         <div className="activity-actions">
-          <div className="activity-times">
+          <div className="activity-times mono">
             <strong>{formatClock(positionSec)}</strong>
             <span>{formatClock(overlay.durationSec)}</span>
           </div>

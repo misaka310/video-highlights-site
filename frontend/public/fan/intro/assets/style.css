@@ -1,0 +1,255 @@
+@font-face{font-family:"Doti Mincho";src:url(fonts/mincho.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Doti Gothic";src:url(fonts/gothic-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Doti Gothic";src:url(fonts/gothic-500.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --paper:#ebe7e6; --ink:#2c2a2c; --sub:#655e60; --line:#cfc7c6; --rose:#a4747b;
+  --pad:clamp(24px,7vw,120px);
+  --gap:clamp(96px,13vw,200px);
+  --mincho:"Doti Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--rose) var(--paper);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 1rem/2.05 "Doti Gothic","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;letter-spacing:.03em;line-break:strict;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+img,canvas{display:block}
+img{max-width:100%;height:auto}
+ul{list-style:none;padding:0}
+a{color:inherit;text-decoration-color:var(--rose);text-decoration-thickness:1px;text-underline-offset:.4em;transition:color .3s}
+a:hover{color:#8a545c}
+cite{font-style:normal}
+::selection{background:#d9c3c4;color:var(--ink)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:5px}
+h1,h2,h3,blockquote{font-family:var(--mincho);font-weight:400}
+h2{font-size:clamp(1.55rem,2.3vw,2.1rem);line-height:1.7;letter-spacing:.05em;word-break:auto-phrase}
+h3{word-break:auto-phrase;font-size:1.3rem;line-height:1.7;letter-spacing:.05em}
+.skip{position:fixed;left:12px;top:-60px;z-index:9;background:var(--paper);padding:6px 16px}
+.skip:not(:focus){opacity:0}
+.skip:focus{top:12px}
+
+/* 湖: 描画は main.js。ここは配色と、描けないときの静止画 */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#a9a5ab,#cfc0c0 34%,#e8d6d1 52%,#a39b9f 52.1%,#626b71 72%,#364046)}
+.hero-lake{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero-img{position:absolute;left:70%;bottom:20%;height:min(62%,583px);width:auto;max-width:none;transform:translateX(-50%);filter:saturate(.8)}
+.js .hero-img{opacity:0}
+.hero-lake{opacity:0;transition:opacity 1s}
+.lake .hero-lake{opacity:1}
+.hero a{text-decoration:none}
+.hero a:hover{color:#8a545c}
+.nav{position:absolute;z-index:2;inset:0 5% auto;display:flex;align-items:center;gap:2.5vw;font-size:.88rem;min-height:90px;border-bottom:1px solid #2c2a2c40}
+.nav .brand{margin-right:auto;display:flex;align-items:center;gap:12px;font:600 18px Georgia,serif;letter-spacing:.19em}
+.nav a{padding:6px 0}
+.hero-name{position:absolute;z-index:1;left:var(--pad);bottom:calc(48% + 3.5vh)}
+.hero h1{font-size:clamp(3rem,min(8.6vw,15vh),9rem);line-height:1.16;letter-spacing:.1em;margin-left:-.12em}
+.hero-name p{font:400 clamp(1rem,1.45vw,1.35rem)/1.6 var(--mincho);letter-spacing:.16em;margin:1.2vh 0 3vh}
+.actions,.actions a,.hero .pick,.hero .scroll{display:flex;align-items:center}
+.actions{gap:30px;font-size:.95rem;font-weight:500}
+.actions a{gap:12px;min-height:48px}
+.actions a:first-child{background:var(--ink);color:#f6efec;padding:0 24px;border-radius:32px;transition:background .3s}
+.actions a:first-child:hover{background:#6b474d;color:#fff}
+.actions span{font:21px Arial}
+.hero-name{pointer-events:none}
+.actions a{pointer-events:auto}
+.say,.score{position:absolute;z-index:3;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center;pointer-events:none;color:#f8f2ef;opacity:0;transition:opacity .4s}
+.say{bottom:118px;background:#2d373de6;border-radius:6px;font-family:var(--mincho);font-size:clamp(1.15rem,1.9vw,1.6rem);line-height:1.6;letter-spacing:.06em;padding:10px 26px 12px}
+.say b{display:block;font:500 .82rem/2 "Doti Gothic",sans-serif;letter-spacing:.1em}
+.score{bottom:86px;font-size:.8rem;line-height:1.6;background:#2d373de6;border-radius:4px;padding:2px 12px}
+.say.on,.score.on{opacity:1}
+.sunk{position:absolute;inset:0;z-index:2;background:linear-gradient(#59676e,#1f2a30);opacity:0;pointer-events:none}
+.lake-items li{position:absolute;z-index:4;left:var(--pad);bottom:12%;opacity:0;pointer-events:none}
+.lake-items li:focus-within{opacity:1}
+.lake-items button{font:500 .9rem/1 "Doti Gothic",sans-serif;padding:14px 18px;border:0;border-radius:4px;background:#f6efec;color:var(--ink)}
+/* ボス戦 */
+.duel-start{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);min-height:52px;padding:0 30px;border:1px solid #f6efec66;border-radius:4px;background:#1f272ceb;color:#f6efec;font:400 1.12rem/1 var(--mincho);letter-spacing:.1em;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transition:background-color .3s,opacity .5s}
+.lake .duel-start{opacity:1;visibility:visible}
+.duel-start:hover{background:#7b2730}
+.dueling{overflow:hidden}
+.dueling .hero{position:fixed;inset:0;z-index:20;height:100dvh;min-height:0;background:#1d212b}
+.dueling .hero-lake{touch-action:none;outline:0}
+.dueling :is(.nav,.hero-name,.say,.score,.duel-start){opacity:0;visibility:hidden}
+.duel{position:absolute;inset:0;z-index:5;pointer-events:none;color:#f3ebe6;animation:duel-in .8s 1.1s backwards}
+@keyframes duel-in{from{opacity:0}}
+.duel[hidden],.d-end[hidden]{display:none}
+.duel button{pointer-events:auto;font:500 .95rem/1 "Doti Gothic",sans-serif;color:inherit;background:#171b21c9;border:1px solid #f3ebe64d;border-radius:4px;min-height:44px;padding:0 18px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.duel button:hover{background:#7b2730}
+.duel b{display:block;background:#0d0f13c9;border:1px solid #f3ebe640;overflow:hidden}
+.duel b i{display:block;height:100%;transform-origin:0 50%}
+.d-boss{position:absolute;left:50%;top:22px;width:min(620px,62vw);transform:translateX(-50%)}
+.d-boss p{font:400 1.05rem/1.6 var(--mincho);letter-spacing:.08em;text-shadow:0 1px 8px #0d0f13}
+.d-boss b{height:9px;margin:3px 0 6px}.d-boss i{background:#a3323b;transition:transform .25s}
+.d-boss .d-move{text-align:center;font-size:1.3rem;min-height:1.6em}
+.d-you{position:absolute;left:28px;bottom:28px;width:min(300px,40vw)}
+.d-hp{height:13px}.d-hp i{background:#b1464d;transition:transform .2s}.d-st{height:8px;margin-top:5px;width:82%}.d-st i{background:#7f9456}
+.d-tea{font-size:.95rem;line-height:1.5;margin-top:8px;text-shadow:0 1px 6px #0d0f13}
+.d-top{position:absolute;right:24px;top:22px;display:flex;gap:8px}
+.d-help{position:absolute;left:0;right:0;bottom:26px;text-align:center;opacity:0;transition:opacity .6s}.d-help.on{opacity:1}
+.d-help span{display:inline-block;background:#171b21c9;padding:4px 18px;border-radius:4px;font-size:.92rem}
+.d-pad,.d-stick{display:none}
+.d-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(#0d0f1300,#0d0f13d9 32%,#0d0f13d9 68%,#0d0f1300);pointer-events:auto;animation:duel-in .9s}
+.d-end h2{font-size:clamp(2.3rem,7.4vw,5.4rem);line-height:1.35;letter-spacing:.1em;color:#c9575d}
+.d-end.win h2{color:#ead9ab}
+.d-hint{font:400 clamp(1.15rem,2vw,1.5rem)/1.8 var(--mincho);margin-top:10px}
+.d-count{font-size:.92rem;color:#cfc3c0}
+.d-end div{display:flex;gap:12px;margin-top:26px}
+.d-end .d-again{background:#f3ebe6;color:#1d212b}
+.d-end .d-again:hover{background:#ead9ab}
+@media(pointer:coarse){
+  .d-help{display:none}
+  .d-stick{display:block;position:fixed;width:104px;height:104px;margin:-52px 0 0 -52px;border:1px solid #f3ebe666;border-radius:50%;opacity:0}
+  .d-stick i{position:absolute;inset:30px;border-radius:50%;background:#f3ebe680}
+  .d-pad{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .d-pad button{width:76px;height:64px;padding:0}
+  .d-you{bottom:22px;left:16px;width:130px}
+}
+@media(max-width:700px){
+  .d-boss{left:16px;right:16px;top:58px;width:auto;transform:none}.d-top{right:16px;top:10px}
+  .say{bottom:104px}.score{bottom:76px}.duel-start{bottom:14px;font-size:1.02rem;padding:0 22px}
+}
+@media(max-height:500px) and (min-width:701px){.d-boss{left:24px;top:12px;width:calc(100% - 270px);transform:none}.d-top{top:12px}}
+@media(prefers-reduced-motion:reduce){.duel-start{display:none}}
+section,main{scroll-margin-top:48px}
+
+main>section{padding:0 var(--pad);margin-top:var(--gap)}
+
+/* 紹介 */
+.intro{position:relative;display:grid;grid-template-columns:minmax(0,43rem) minmax(0,1fr);gap:40px clamp(24px,4vw,80px);align-items:end;border-bottom:1px solid var(--line);overflow:hidden}
+.intro-text{padding-bottom:clamp(64px,8vw,120px)}
+.intro h2{margin-bottom:1.5em}
+.intro p{max-width:38rem}
+.intro p+p{margin-top:1.3em}
+.src{font-size:.82rem;color:var(--sub)}
+.hebionna{width:min(100%,340px);justify-self:end;filter:saturate(.72);transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.4deg) translateY(4px)}to{transform:rotate(1.6deg) translateY(4px)}}
+
+/* 遊び方 */
+.play{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(48px,11vw,190px)}
+.play h2{margin-bottom:2.4em}
+.tate{grid-area:1/2/span 3;writing-mode:vertical-rl;display:flex;gap:2.2em;padding-right:clamp(0px,4vw,70px)}
+.tate p{white-space:nowrap;font-size:clamp(1.7rem,2.9vw,2.6rem);line-height:2;letter-spacing:.16em}
+.tate cite{font:400 .8rem/1.8 "Doti Gothic",sans-serif;color:var(--sub);align-self:flex-end;text-combine-upright:digits 4}
+.tales{display:grid;gap:3.6rem;max-width:36rem}
+.tales h3{margin-bottom:.5em}
+.aside{margin-top:4.4rem;max-width:36rem}
+.aside a{font-size:.82rem;color:var(--sub);margin-left:1em;white-space:nowrap}
+
+/* 見出しを左に置く章 */
+.qa,.history{display:grid;grid-template-columns:minmax(8rem,3fr) minmax(0,9fr);gap:32px clamp(32px,5vw,90px)}
+.qa dl{border-top:1px solid var(--line)}
+.qa dl div{display:grid;grid-template-columns:9.5em 1fr;padding:20px 0;border-bottom:1px solid var(--line)}
+.qa dt{color:var(--sub);font-size:.92rem}
+.qa dd{display:grid;grid-template-columns:9.5em 1fr;gap:0 24px;align-items:baseline}
+.qa dd a{font-family:var(--mincho);font-size:1.22rem;justify-self:start;line-height:1.7}
+.qa dd span{font-size:.92rem;line-height:1.9}
+
+/* ある夜: 下へ読むほど夜が深くなる */
+main>.night{position:relative;isolation:isolate;color:#f1ecea;padding-block:clamp(300px,34vw,560px) clamp(96px,12vw,180px);background:linear-gradient(#5d5654,#4a4a4e 38%,#30363b 70%,#23282c)}
+.night::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:clamp(420px,52vw,860px);background:url(img/pier.webp) 50% 30%/cover;filter:saturate(.6) brightness(.82);-webkit-mask-image:linear-gradient(#000 45%,#0000);mask-image:linear-gradient(#000 45%,#0000)}
+.night h2{margin-bottom:2em;text-shadow:0 1px 18px #1b1d1eb3}
+.night ol{list-style:none;padding:0;display:grid;gap:clamp(36px,4vw,56px)}
+.night li{display:grid;grid-template-columns:minmax(8rem,3fr) minmax(0,9fr);gap:8px clamp(32px,5vw,90px);align-items:baseline}
+.night li>p,.janken{grid-column:2;max-width:36rem}
+.night h3{color:#e0cccd}
+.janken{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.janken[hidden]{display:none}
+.hands{display:flex;gap:10px}
+.hands button{font:400 1.05rem/1 var(--mincho);letter-spacing:.06em;color:inherit;background:none;border:1px solid #a89a9b;border-radius:4px;min-width:5.2em;min-height:48px;cursor:pointer;transition:background-color .3s,color .3s}
+.hands button:hover,.hands button[aria-pressed=true]{background:#e6d6d6;color:#23282c}
+.result{font-family:var(--mincho);font-size:1.1rem;min-width:14em}
+
+/* 文字たち */
+.moji-head{display:grid;grid-template-columns:minmax(8rem,3fr) minmax(0,9fr);gap:24px clamp(32px,5vw,90px)}
+.moji-head p{max-width:38rem}
+.moji dl{margin-top:3.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:28px 48px}
+.moji dt{font-family:var(--mincho);font-size:1.2rem}
+.moji .src{margin-top:3rem;max-width:44rem}
+.crowd{margin-top:3.4rem;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:start}
+.words{display:flex;flex-wrap:wrap;gap:.5rem 2.1rem;align-items:baseline}
+.words button{font:400 1.35rem/1.5 var(--mincho);letter-spacing:.05em;color:var(--ink);background:none;border:0;padding:7px 0;min-height:44px;cursor:pointer;text-align:left;transition:color .3s}
+.words li:nth-child(3n+1) button{font-size:1.85rem}
+.words li:nth-child(5n+3) button{font-size:1.1rem}
+.words li:nth-child(4n+2){margin-left:1.6rem}
+.words i{font-style:normal;display:inline-block;transform-origin:50% 100%;animation:crawl 1.5s ease-in-out infinite;animation-delay:calc(var(--n)*.11s);animation-play-state:paused}
+.words .go i,.words button:hover i,.words [aria-pressed=true] i{animation-play-state:running}
+@keyframes crawl{0%,60%,100%{transform:none}18%{transform:translateY(-.16em) rotate(-7deg) scaleY(1.07)}38%{transform:translateY(0) rotate(5deg) scaleY(.92)}}
+.words button:hover,.words [aria-pressed=true]{color:#8a545c}
+.meaning{position:sticky;top:18vh;border-top:1px solid var(--rose);padding-top:22px;min-height:13rem}
+.meaning h3{font-size:1.5rem;margin-bottom:.6em}
+
+.route{font-family:var(--mincho);font-size:clamp(1.1rem,1.55vw,1.4rem);line-height:2.3;margin-bottom:1.8rem;letter-spacing:.04em}
+.route>*{white-space:nowrap}
+.route>*{position:relative;display:inline-block;margin-right:2.6em}
+.route>:not(:last-child)::after{content:"";position:absolute;right:-1.9em;top:1.2em;width:1.15em;height:1px;background:var(--rose)}
+.route+p{max-width:38rem}
+
+/* 動画 */
+.videos h2{margin-bottom:1.6em}
+.videos ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,4.5vw,68px) clamp(32px,5vw,80px)}
+.videos a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto 1fr;gap:0 24px;text-decoration:none}
+.videos img{grid-row:1/3}
+.videos img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(.55) brightness(.94);transition:filter .6s}
+.videos a:hover img,.videos a:focus-visible img{filter:none}
+.videos h3{font-size:1.2rem;line-height:1.5;margin-bottom:.35rem}
+.videos p{font-size:.94rem;line-height:1.9;color:var(--sub)}
+.videos time{margin-left:.9em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 終わり */
+main>.watch{background:linear-gradient(#262d2f8c,#262d2f8c),#465457 url(img/water.webp) 50% 50%/cover;color:#f6f3f1;padding-block:clamp(88px,12vw,180px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px clamp(40px,7vw,120px);align-items:end}
+.watch blockquote p{font-size:clamp(1.4rem,2.3vw,2.1rem);line-height:2;letter-spacing:.07em}
+.watch cite{display:block;margin-top:1rem;font:400 .82rem/1.8 "Doti Gothic",sans-serif}
+.watch a{text-decoration-color:#d8bfc0}
+.watch a:hover{color:#ecd5d5}
+.links h2{font-size:1.3rem;margin-bottom:.8em}
+.links li{display:grid;grid-template-columns:9.5em 1fr;padding:9px 0;align-items:baseline}
+.links li a{font-weight:500;justify-self:start}
+.links span{font-size:.88rem;line-height:1.8}
+footer{padding:36px var(--pad);font-size:.8rem;line-height:1.9;color:var(--sub)}
+footer p{max-width:52rem}
+
+@media(max-width:820px){
+  .intro{grid-template-columns:1fr;gap:0}
+  .intro-text{padding-bottom:40px}
+  .hebionna{width:220px}
+  .play{display:block}
+  .tate{writing-mode:horizontal-tb;margin:0 auto 4.5rem;padding:0;flex-direction:column;align-items:center;gap:1.4em}
+  .tate p{writing-mode:vertical-rl}
+  .tate cite{align-self:center}
+  .play h2{margin-bottom:2em}
+  .qa,.history{grid-template-columns:1fr}
+  .night li{grid-template-columns:1fr}
+  .night li>p,.janken{grid-column:1}
+  .moji-head{grid-template-columns:1fr}
+  .crowd{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+  .meaning{order:-1;top:0;z-index:1;background:var(--paper);min-height:11.5rem;padding:16px 0 12px}
+  .meaning h3{font-size:1.25rem;margin-bottom:.2em}
+  .meaning p{line-height:1.85}
+  .words{gap:.2rem 1.4rem}
+  .words button{font-size:1.2rem}
+  .words li:nth-child(3n+1) button{font-size:1.5rem}
+  .videos ul{grid-template-columns:1fr}
+  .watch blockquote p{font-size:1.28rem;letter-spacing:.04em}
+  main>.watch{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .qa dl div{grid-template-columns:1fr;padding:16px 0}
+  .qa dd{grid-template-columns:1fr}
+  .links li{grid-template-columns:1fr}
+  .result{font-size:1rem;letter-spacing:.02em}
+  .videos a{column-gap:18px}
+  .videos h3{font-size:1.08rem;letter-spacing:.02em}
+  .videos time{display:block;margin-left:0}
+}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+  .nav{flex-wrap:wrap;justify-content:space-between;gap:0;font-size:clamp(.69rem,3vw,.88rem);padding:12px 0}
+  .nav .brand{width:100%;justify-content:center;font-size:16px}
+  .nav a{padding:8px 0}
+  .hero-name{bottom:auto;top:clamp(128px,16vh,190px)}
+  .hero-img{left:56%;bottom:16%;height:min(46%,583px)}
+  .hero h1{font-size:clamp(3rem,min(17vw,11vh),7.5rem)}
+  .hero-name p{letter-spacing:.08em;margin:0 0 14px}
+  .actions{gap:5vw;font-size:.85rem}
+  .actions a{gap:6px}
+  .actions a:first-child{padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
