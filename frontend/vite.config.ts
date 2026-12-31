@@ -145,6 +145,8 @@ export default defineConfig({
   build: {
     outDir: "dist",
     emptyOutDir: true,
+    // 日本語フォントのunicode-range分割ファイルはCSSへbase64埋め込みせず、必要な分だけ取得させる。
+    assetsInlineLimit: (filePath) => (/\.(woff2?|ttf|otf)$/i.test(filePath) ? false : undefined),
     rollupOptions: {
       output: {
         manualChunks(id) {

@@ -62,7 +62,7 @@ test("renders production layout and preserves same-VOD playback behavior", async
     "src",
     expectedScreenshot!,
   );
-  await expect(page.getByText(`Showing 1-3 of ${indexPayload.videos.length}`, { exact: true })).toBeVisible();
+  await expect(page.locator(".pager-range")).toHaveText(`1–${Math.min(5, indexPayload.videos.length)} / ${indexPayload.videos.length}`);
   const publishedDate = firstVod.published_at?.match(/-(\d{2})-(\d{2})/);
   expect(publishedDate).not.toBeNull();
   await expect(page.getByRole("tab").first()).toContainText(`${Number(publishedDate![1])}/${Number(publishedDate![2])}`);
@@ -253,9 +253,9 @@ test("keeps legacy ordering and missing metadata fallbacks", async ({ page }) =>
   await expect(frame).toHaveAttribute("data-current-start-sec", "20");
   await expect(page.locator(".time-chip")).toHaveText(["00:00:20", "00:00:40", "00:01:00"]);
   await expect(page.locator(".highlight-copy > strong")).toHaveText(["1番目", "コメントが集中した場面", "3番目"]);
-  await expect(page.locator(".stream-summary dd").nth(0)).toHaveText("―");
-  await expect(page.locator(".stream-summary dd").nth(2)).toHaveText("00:01:30");
-  await expect(page.locator(".stream-summary dd").nth(3)).toHaveText("―");
+  await expect(page.locator(".archive-item.is-selected .archive-title")).toHaveText("―");
+  await expect(page.locator(".stream-summary dd").nth(1)).toHaveText("00:01:30");
+  await expect(page.locator(".stream-summary dd").nth(2)).toHaveText("―");
   await expect(page.locator(".activity-unavailable")).toHaveAttribute("x", "0");
   await expect(page.locator(".activity-unavailable")).toHaveAttribute("width", "1000");
 });

@@ -37,7 +37,7 @@ export function AnosaList({ phrase, statements, positionSec, captionsAvailable, 
             aria-pressed={selected}
             onClick={() => onSelect(statement)}
           >
-            <span className="anosa-time">
+            <span className="anosa-time mono">
               <QuotesIcon weight="fill" />
               {formatClock(statement.start_sec)}
             </span>

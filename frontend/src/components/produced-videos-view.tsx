@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LayerCard } from "@cloudflare/kumo";
 import { PlayIcon } from "@phosphor-icons/react";
 import type { ProducedVideo } from "../domain/vod.js";
 import { useHlsVideo } from "../hooks/use-hls-video.js";
@@ -75,8 +74,6 @@ export function ProducedVideosView({ videos, activeVideo, onSelect }: ProducedVi
   return (
     <main className="content-grid" aria-label="紹介動画">
       <section className="player-column">
-        <LayerCard>
-          <LayerCard.Primary>
             <div className="playback-surface">
               <div className="produced-stage">
                 <video
@@ -94,10 +91,10 @@ export function ProducedVideosView({ videos, activeVideo, onSelect }: ProducedVi
               <div className="produced-detail">
                 <div className="produced-title-row">
                   <div className="produced-titles">
-                    <p className="video-eyebrow">{activeVideo.credits ? "はじめての方へ" : "紹介動画"}</p>
+                    <p className="video-eyebrow">紹介動画</p>
                     <h2>{activeVideo.title}</h2>
                   </div>
-                  {meta ? <span className="produced-meta">{meta}</span> : null}
+                  {meta ? <span className="produced-meta mono">{meta}</span> : null}
                 </div>
 
                 {failed ? <p className="video-error">動画を読み込めませんでした。</p> : null}
@@ -122,17 +119,13 @@ export function ProducedVideosView({ videos, activeVideo, onSelect }: ProducedVi
                 {activeVideo.credits ? <p className="video-credits">{activeVideo.credits}</p> : null}
               </div>
             </div>
-          </LayerCard.Primary>
-        </LayerCard>
       </section>
 
       <aside className="highlight-column" aria-label="紹介動画の一覧">
-        <LayerCard className="produced-list-card">
-          <LayerCard.Primary>
-            <div className="rail-content">
-              <div className="produced-list-head">
-                <strong>紹介動画</strong>
-                <span>{videos.length}本</span>
+        <section className="panel produced-list-card">
+              <div className="panel-head">
+                <h2 className="panel-title">紹介動画</h2>
+                <span className="panel-meta">{videos.length}本</span>
               </div>
               <div className="produced-list">
                 {videos.map((video) => {
@@ -170,9 +163,7 @@ export function ProducedVideosView({ videos, activeVideo, onSelect }: ProducedVi
                   );
                 })}
               </div>
-            </div>
-          </LayerCard.Primary>
-        </LayerCard>
+        </section>
       </aside>
     </main>
   );

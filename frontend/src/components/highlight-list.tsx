@@ -16,7 +16,7 @@ type HighlightListProps = {
 export function HighlightList({ vodId, provider = "twitch", vodThumbnailUrl, segments, activeSegmentId, onSelect }: HighlightListProps) {
   return (
     <div className="highlight-list">
-      {segments.length > 0 ? segments.map((segment) => {
+      {segments.length > 0 ? segments.map((segment, index) => {
         const selected = segment.id === activeSegmentId;
         const title = resolveHighlightTitle(segment.headline, segment.reason, provider);
         const thumbnailUrl = segment.screenshot_url || vodThumbnailUrl;
@@ -39,6 +39,7 @@ export function HighlightList({ vodId, provider = "twitch", vodThumbnailUrl, seg
               <span className="time-chip">{segment.start_time || formatClock(segment.start_sec)}</span>
             </span>
             <span className="highlight-copy">
+              <span className="highlight-rank">見どころ {index + 1}</span>
               <strong>{title}</strong>
             </span>
           </button>
