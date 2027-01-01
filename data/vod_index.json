@@ -1,7 +1,46 @@
 {
-  "updated_at": "2027-01-01T07:19:55+09:00",
-  "next_update_at": "2027-01-01T00:00:00+00:00",
+  "updated_at": "2027-01-02T07:18:31+09:00",
+  "next_update_at": "2027-01-02T00:00:00+00:00",
   "videos": [
+    {
+      "vod_id": "_UFlXPjXLvc",
+      "vod_url": "https://www.youtube.com/watch?v=_UFlXPjXLvc",
+      "title": "【新年企画】雷羊はナイトレインの夢を見るか？雷の羊縛り！【ナイトレイン/ELDEN RING NIGHTREIGN】",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/_UFlXPjXLvc/maxresdefault.jpg",
+      "duration_sec": 13978,
+      "count": 3,
+      "chat_total": 1001,
+      "comments_per_hour": 257.805,
+      "detail_path": "/data/vods/_UFlXPjXLvc.json",
+      "provider": "youtube"
+    },
+    {
+      "vod_id": "C_NqxiJw7hE",
+      "vod_url": "https://www.youtube.com/watch?v=C_NqxiJw7hE",
+      "title": "【明けまして】年越しそばを食べながら今年の抱負を語る＆特別ゲストマザードチタオ【おめでとう】",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/C_NqxiJw7hE/maxresdefault.jpg",
+      "duration_sec": 6956,
+      "count": 3,
+      "chat_total": 1340,
+      "comments_per_hour": 693.502,
+      "detail_path": "/data/vods/C_NqxiJw7hE.json",
+      "provider": "youtube"
+    },
+    {
+      "vod_id": "r3hPckm7YHQ",
+      "vod_url": "https://www.youtube.com/watch?v=r3hPckm7YHQ",
+      "title": "【年末企画】ナイトレインに出てきたダクソボス全員にお礼参りするチャレンジ【DARK SOULS→DARK SOULS II】",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "thumbnail_url": "https://i.ytimg.com/vi/r3hPckm7YHQ/maxresdefault.jpg",
+      "duration_sec": 43074,
+      "count": 3,
+      "chat_total": 4824,
+      "comments_per_hour": 403.176,
+      "detail_path": "/data/vods/r3hPckm7YHQ.json",
+      "provider": "youtube"
+    },
     {
       "vod_id": "0POdr48_OV4",
       "vod_url": "https://www.youtube.com/watch?v=0POdr48_OV4",
@@ -637,19 +676,6 @@
       "chat_total": 2840,
       "comments_per_hour": 396.633,
       "detail_path": "/data/vods/2gTjDqH9G8M.json",
-      "provider": "youtube"
-    },
-    {
-      "vod_id": "wBie2_htUGo",
-      "vod_url": "https://www.youtube.com/watch?v=wBie2_htUGo",
-      "title": "【お誕生日おめでとう】世界が滅亡する時もここで夜を渡っていたい【ナイトレイン/ELDEN RING NIGHTREIGN】※石学者検証",
-      "published_at": "2026-11-02T00:00:00+00:00",
-      "thumbnail_url": "https://i.ytimg.com/vi/wBie2_htUGo/maxresdefault.jpg",
-      "duration_sec": 15379,
-      "count": 3,
-      "chat_total": 2033,
-      "comments_per_hour": 475.896,
-      "detail_path": "/data/vods/wBie2_htUGo.json",
       "provider": "youtube"
     },
     {
